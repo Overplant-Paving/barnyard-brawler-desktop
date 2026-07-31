@@ -32,13 +32,23 @@ export class HUD {
     }
   }
 
-  draw(ctx, match, assets, timeMs) {
+  /**
+   * `transients` is false when the fight screen is drawing beneath a stacked screen (pause,
+   * How To Play). The bars, timer, portraits, name plates and edition marker are the frame the
+   * pause scrim is translucent in order to keep showing, so they always draw. The combo counter
+   * and the announcement are timed from Match.step(), which pause halts — leave them on and a
+   * transient caught mid-flight freezes at full opacity underneath the menu instead of fading
+   * out. See the layer split in ui/fight.js draw().
+   */
+  draw(ctx, match, assets, timeMs, transients = true) {
     this.drawBar(ctx, match, 0, assets, timeMs);
     this.drawBar(ctx, match, 1, assets, timeMs);
     this.drawTimer(ctx, match);
-    this.drawCombo(ctx, match, 0);
-    this.drawCombo(ctx, match, 1);
-    this.drawAnnounce(ctx, match, timeMs);
+    if (transients) {
+      this.drawCombo(ctx, match, 0);
+      this.drawCombo(ctx, match, 1);
+      this.drawAnnounce(ctx, match, timeMs);
+    }
     this.drawEdition(ctx);
   }
 

@@ -145,11 +145,34 @@ export class FightScreen {
       this.camera.update(m.fighters[0], m.fighters[1], this.s.settings.reduceMotion);
     }
     this.s.renderer.drawScene(ctx, m, this.camera, this.s.assets);
-    this.hud.draw(ctx, m, this.s.assets, this.router.timeMs);
 
-    if (this.vsFrames > 0) this.drawVs(ctx);
-    if (m.phase === PHASE.matchEnd) this.drawMatchEnd(ctx);
-    else if (m.phase === PHASE.roundEnd) this.drawRoundEnd(ctx);
+    // `beneath` is true whenever another screen is stacked on top of the fight — pause, and
+    // How To Play pushed from it or with F1. That screen owns the frame; the fight is only
+    // still drawing so the frozen world stays visible behind it. Split the frame in two:
+    //
+    //   persistent — the arena, the fighters as they stood when time stopped, and the HUD
+    //                furniture that frames them (health, meters, timer, name plates). Always
+    //                drawn: this is the thing the pause scrim is translucent in order to show.
+    //   transient  — announcements, combo counters, the VS card, the round and match result
+    //                banners. Drawn only while the fight is the top screen.
+    //
+    // The split exists because those transients are timed from Match.step(), and pause
+    // genuinely halts stepping (quality-bar §4) — so one caught mid-flight does not fade out
+    // while paused, it freezes at full opacity and sits there for as long as the player stays
+    // in the menu. That shipped as a visible defect: pausing during the round-start transient
+    // left the 82px "BRAWL!" painted across "Simulation halted" and straight through the
+    // translucent Resume button. The pause scrim is deliberately translucent and How To Play is
+    // deliberately opaque, so the fix belongs here, at the source, rather than in either
+    // overlay's backdrop. `.forge/pause-overlays.mjs` is the gate that holds it, across all
+    // five timings a transient can be in flight at.
+    const transients = !beneath;
+    this.hud.draw(ctx, m, this.s.assets, this.router.timeMs, transients);
+
+    if (transients) {
+      if (this.vsFrames > 0) this.drawVs(ctx);
+      if (m.phase === PHASE.matchEnd) this.drawMatchEnd(ctx);
+      else if (m.phase === PHASE.roundEnd) this.drawRoundEnd(ctx);
+    }
     if (this.s.loop.fps && this.s.settings.showFps) {
       plain(ctx, `${this.s.loop.fps} fps`, C.VIEW_W - 14, 14, 14,
         { align: 'right', fill: C.PALETTE.linen, weight: 'bold' });
