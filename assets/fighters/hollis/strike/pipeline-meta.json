@@ -1,250 +1,91 @@
 {
- "target": "player",
- "mode": "attack",
- "prompt": "",
- "role": "",
- "input": "games/barnyard-brawler-desktop/assets/fighters/hollis/strike/raw-sheet-clean.png",
- "threshold": 40,
- "edge_threshold": 40,
- "duration": 200,
- "rows": 2,
- "cols": 3,
- "cell_size": 512,
- "fit_scale": 0.68,
- "trim_border": 4,
- "edge_clean_depth": 3,
- "align": "feet",
- "shared_scale": true,
- "component_mode": "largest",
- "component_padding": 0,
- "min_component_area": 1,
- "edge_touch_margin": 0,
- "frame_labels": [
-  "strike-1",
-  "strike-2",
-  "strike-3",
-  "strike-4",
-  "strike-5",
-  "strike-6"
- ],
- "frames": [
-  {
-   "grid": [
-    0,
-    0
-   ],
-   "source_box": [
-    0,
-    0,
-    418,
-    627
-   ],
-   "component_mode": "largest",
-   "component_count": 1,
-   "selected_component_area": 71422,
-   "selected_component_bbox": [
-    48,
-    185,
-    359,
-    578
-   ],
-   "crop_bbox": [
-    48,
-    185,
-    359,
-    578
-   ],
-   "edge_touch": false,
-   "output_size": [
-    275,
-    348
-   ],
-   "paste_position": [
-    118,
-    83
-   ]
-  },
-  {
-   "grid": [
-    0,
-    1
-   ],
-   "source_box": [
-    418,
-    0,
-    836,
-    627
-   ],
-   "component_mode": "largest",
-   "component_count": 1,
-   "selected_component_area": 69560,
-   "selected_component_bbox": [
-    36,
-    203,
-    341,
-    578
-   ],
-   "crop_bbox": [
-    36,
-    203,
-    341,
-    578
-   ],
-   "edge_touch": false,
-   "output_size": [
-    270,
-    332
-   ],
-   "paste_position": [
-    121,
-    99
-   ]
-  },
-  {
-   "grid": [
-    0,
-    2
-   ],
-   "source_box": [
-    836,
-    0,
-    1254,
-    627
-   ],
-   "component_mode": "largest",
-   "component_count": 1,
-   "selected_component_area": 73807,
-   "selected_component_bbox": [
-    4,
-    216,
-    380,
-    578
-   ],
-   "crop_bbox": [
-    4,
-    216,
-    380,
-    578
-   ],
-   "edge_touch": false,
-   "output_size": [
-    333,
-    320
-   ],
-   "paste_position": [
-    89,
-    111
-   ]
-  },
-  {
-   "grid": [
-    1,
-    0
-   ],
-   "source_box": [
-    0,
-    627,
-    418,
-    1254
-   ],
-   "component_mode": "largest",
-   "component_count": 1,
-   "selected_component_area": 71546,
-   "selected_component_bbox": [
-    47,
-    39,
-    410,
-    421
-   ],
-   "crop_bbox": [
-    47,
-    39,
-    410,
-    421
-   ],
-   "edge_touch": false,
-   "output_size": [
-    321,
-    338
-   ],
-   "paste_position": [
-    95,
-    93
-   ]
-  },
-  {
-   "grid": [
-    1,
-    1
-   ],
-   "source_box": [
-    418,
-    627,
-    836,
-    1254
-   ],
-   "component_mode": "largest",
-   "component_count": 2,
-   "selected_component_area": 70576,
-   "selected_component_bbox": [
-    62,
-    40,
-    378,
-    427
-   ],
-   "crop_bbox": [
-    62,
-    40,
-    378,
-    427
-   ],
-   "edge_touch": false,
-   "output_size": [
-    279,
-    342
-   ],
-   "paste_position": [
-    116,
-    89
-   ]
-  },
-  {
-   "grid": [
-    1,
-    2
-   ],
-   "source_box": [
-    836,
-    627,
-    1254,
-    1254
-   ],
-   "component_mode": "largest",
-   "component_count": 1,
-   "selected_component_area": 71841,
-   "selected_component_bbox": [
-    32,
-    41,
-    365,
-    423
-   ],
-   "crop_bbox": [
-    32,
-    41,
-    365,
-    423
-   ],
-   "edge_touch": false,
-   "output_size": [
-    295,
-    338
-   ],
-   "paste_position": [
-    108,
-    93
-   ]
-  }
- ],
- "edge_touch_frames": [],
- "edge_touch": []
+  "rows": 2,
+  "cols": 3,
+  "cell_size": 512,
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "output_size": [
+        275,
+        348
+      ],
+      "paste_position": [
+        118,
+        83
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "output_size": [
+        270,
+        332
+      ],
+      "paste_position": [
+        121,
+        99
+      ]
+    },
+    {
+      "grid": [
+        0,
+        2
+      ],
+      "output_size": [
+        333,
+        320
+      ],
+      "paste_position": [
+        89,
+        111
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "output_size": [
+        321,
+        338
+      ],
+      "paste_position": [
+        95,
+        93
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "output_size": [
+        279,
+        342
+      ],
+      "paste_position": [
+        116,
+        89
+      ]
+    },
+    {
+      "grid": [
+        1,
+        2
+      ],
+      "output_size": [
+        295,
+        338
+      ],
+      "paste_position": [
+        108,
+        93
+      ]
+    }
+  ]
 }

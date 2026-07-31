@@ -1,156 +1,63 @@
 {
- "target": "asset",
- "mode": "projectile",
- "prompt": "",
- "role": "",
- "input": "/tmp/cork-clean.png",
- "threshold": 40,
- "edge_threshold": 40,
- "duration": 200,
- "rows": 2,
- "cols": 2,
- "cell_size": 512,
- "fit_scale": 0.85,
- "trim_border": 4,
- "edge_clean_depth": 3,
- "align": "feet",
- "shared_scale": true,
- "component_mode": "all",
- "component_padding": 0,
- "min_component_area": 1,
- "edge_touch_margin": 0,
- "frame_labels": [
-  "cork-1",
-  "cork-2",
-  "cork-3",
-  "cork-4"
- ],
- "frames": [
-  {
-   "grid": [
-    0,
-    0
-   ],
-   "source_box": [
-    0,
-    0,
-    627,
-    627
-   ],
-   "component_mode": "all",
-   "component_count": 5,
-   "selected_component_area": null,
-   "selected_component_bbox": null,
-   "crop_bbox": [
-    105,
-    197,
-    534,
-    432
-   ],
-   "edge_touch": false,
-   "output_size": [
-    421,
-    230
-   ],
-   "paste_position": [
-    45,
-    244
-   ]
-  },
-  {
-   "grid": [
-    0,
-    1
-   ],
-   "source_box": [
-    627,
-    0,
-    1254,
-    627
-   ],
-   "component_mode": "all",
-   "component_count": 5,
-   "selected_component_area": null,
-   "selected_component_bbox": null,
-   "crop_bbox": [
-    75,
-    190,
-    500,
-    423
-   ],
-   "edge_touch": false,
-   "output_size": [
-    417,
-    228
-   ],
-   "paste_position": [
-    47,
-    246
-   ]
-  },
-  {
-   "grid": [
-    1,
-    0
-   ],
-   "source_box": [
-    0,
-    627,
-    627,
-    1254
-   ],
-   "component_mode": "all",
-   "component_count": 3,
-   "selected_component_area": null,
-   "selected_component_bbox": null,
-   "crop_bbox": [
-    102,
-    192,
-    545,
-    422
-   ],
-   "edge_touch": false,
-   "output_size": [
-    435,
-    225
-   ],
-   "paste_position": [
-    38,
-    249
-   ]
-  },
-  {
-   "grid": [
-    1,
-    1
-   ],
-   "source_box": [
-    627,
-    627,
-    1254,
-    1254
-   ],
-   "component_mode": "all",
-   "component_count": 6,
-   "selected_component_area": null,
-   "selected_component_bbox": null,
-   "crop_bbox": [
-    81,
-    192,
-    516,
-    409
-   ],
-   "edge_touch": false,
-   "output_size": [
-    427,
-    213
-   ],
-   "paste_position": [
-    42,
-    261
-   ]
-  }
- ],
- "edge_touch_frames": [],
- "edge_touch": []
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 512,
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "output_size": [
+        421,
+        230
+      ],
+      "paste_position": [
+        45,
+        244
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "output_size": [
+        417,
+        228
+      ],
+      "paste_position": [
+        47,
+        246
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "output_size": [
+        435,
+        225
+      ],
+      "paste_position": [
+        38,
+        249
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "output_size": [
+        427,
+        213
+      ],
+      "paste_position": [
+        42,
+        261
+      ]
+    }
+  ]
 }

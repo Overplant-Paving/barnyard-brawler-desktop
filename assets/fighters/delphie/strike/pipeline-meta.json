@@ -1,60 +1,13 @@
 {
-  "target": "player",
-  "mode": "attack",
-  "prompt": "",
-  "role": "",
-  "input": "games/barnyard-brawler-desktop/assets/fighters/delphie/strike/raw-sheet-clean.png",
-  "threshold": 40,
-  "edge_threshold": 40,
-  "duration": 200,
   "rows": 3,
   "cols": 2,
   "cell_size": 512,
-  "fit_scale": 0.78,
-  "trim_border": 4,
-  "edge_clean_depth": 8,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "largest",
-  "component_padding": 0,
-  "min_component_area": 1,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "strike-1",
-    "strike-2",
-    "strike-3",
-    "strike-4",
-    "strike-5",
-    "strike-6"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        512,
-        512
-      ],
-      "component_mode": "largest",
-      "component_count": 300,
-      "selected_component_area": 55747,
-      "selected_component_bbox": [
-        100,
-        124,
-        404,
-        484
-      ],
-      "crop_bbox": [
-        100,
-        124,
-        404,
-        484
-      ],
-      "edge_touch": false,
       "output_size": [
         275,
         326
@@ -69,28 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        512,
-        0,
-        1024,
-        512
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 48893,
-      "selected_component_bbox": [
-        115,
-        74,
-        388,
-        484
-      ],
-      "crop_bbox": [
-        115,
-        74,
-        388,
-        484
-      ],
-      "edge_touch": false,
       "output_size": [
         247,
         372
@@ -105,28 +36,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        512,
-        512,
-        1024
-      ],
-      "component_mode": "largest",
-      "component_count": 226,
-      "selected_component_area": 50652,
-      "selected_component_bbox": [
-        121,
-        44,
-        382,
-        484
-      ],
-      "crop_bbox": [
-        121,
-        44,
-        382,
-        484
-      ],
-      "edge_touch": false,
       "output_size": [
         236,
         399
@@ -141,28 +50,6 @@
         1,
         1
       ],
-      "source_box": [
-        512,
-        512,
-        1024,
-        1024
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 53646,
-      "selected_component_bbox": [
-        112,
-        90,
-        391,
-        484
-      ],
-      "crop_bbox": [
-        112,
-        90,
-        391,
-        484
-      ],
-      "edge_touch": false,
       "output_size": [
         253,
         357
@@ -177,28 +64,6 @@
         2,
         0
       ],
-      "source_box": [
-        0,
-        1024,
-        512,
-        1536
-      ],
-      "component_mode": "largest",
-      "component_count": 248,
-      "selected_component_area": 63158,
-      "selected_component_bbox": [
-        75,
-        124,
-        428,
-        484
-      ],
-      "crop_bbox": [
-        75,
-        124,
-        428,
-        484
-      ],
-      "edge_touch": false,
       "output_size": [
         320,
         326
@@ -213,28 +78,6 @@
         2,
         1
       ],
-      "source_box": [
-        512,
-        1024,
-        1024,
-        1536
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 51777,
-      "selected_component_bbox": [
-        117,
-        118,
-        387,
-        484
-      ],
-      "crop_bbox": [
-        117,
-        118,
-        387,
-        484
-      ],
-      "edge_touch": false,
       "output_size": [
         245,
         332
@@ -244,12 +87,5 @@
         124
       ]
     }
-  ],
-  "edge_touch_frames": [],
-  "edge_touch": [],
-  "despill": {
-    "edge_erosion_px": 1,
-    "edge_feather_px": 1,
-    "test": "alpha>16, red>60, blue>60, green<=red-18, green<=blue-18"
-  }
+  ]
 }

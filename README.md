@@ -135,9 +135,9 @@ gamepad produces. It gets no extra meter, damage or speed.
 
 Art generated with agent-sprite-forge skills via OpenAI Codex; design & code by Claude Fable 5 (Claude Code)
 
-Design documents live in [`design/`](design/) — the GDD, style bible and tech plan. The asset
-manifest and the full build journal are in [`assets/manifest.json`](assets/manifest.json) and
-[`.forge/journal.md`](.forge/journal.md).
+The public build includes a sanitized runtime asset manifest at
+[`assets/manifest.json`](assets/manifest.json). Internal generation prompts, worker identifiers,
+repair notes, local processing paths, and Forge journals are deliberately excluded.
 
 ### Originality
 

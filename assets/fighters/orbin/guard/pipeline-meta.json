@@ -1,58 +1,13 @@
 {
-  "target": "player",
-  "mode": "guard",
-  "prompt": "",
-  "role": "",
-  "input": "games/barnyard-brawler-desktop/assets/fighters/orbin/guard/raw-sheet-clean.png",
-  "threshold": 40,
-  "edge_threshold": 150,
-  "duration": 200,
   "rows": 2,
   "cols": 2,
   "cell_size": 512,
-  "fit_scale": 0.65,
-  "trim_border": 4,
-  "edge_clean_depth": 3,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "largest",
-  "component_padding": 0,
-  "min_component_area": 1,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "guard-1",
-    "guard-2",
-    "guard-3",
-    "guard-4"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        627,
-        627
-      ],
-      "component_mode": "largest",
-      "component_count": 10,
-      "selected_component_area": 77326,
-      "selected_component_bbox": [
-        153,
-        65,
-        464,
-        577
-      ],
-      "crop_bbox": [
-        153,
-        65,
-        464,
-        577
-      ],
-      "edge_touch": false,
       "output_size": [
         202,
         332
@@ -67,28 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        627,
-        0,
-        1254,
-        627
-      ],
-      "component_mode": "largest",
-      "component_count": 5,
-      "selected_component_area": 71247,
-      "selected_component_bbox": [
-        121,
-        104,
-        512,
-        573
-      ],
-      "crop_bbox": [
-        121,
-        104,
-        512,
-        573
-      ],
-      "edge_touch": false,
       "output_size": [
         254,
         304
@@ -103,28 +36,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        627,
-        627,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 4,
-      "selected_component_area": 72084,
-      "selected_component_bbox": [
-        180,
-        64,
-        572,
-        537
-      ],
-      "crop_bbox": [
-        180,
-        64,
-        572,
-        537
-      ],
-      "edge_touch": false,
       "output_size": [
         254,
         307
@@ -139,28 +50,6 @@
         1,
         1
       ],
-      "source_box": [
-        627,
-        627,
-        1254,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 8,
-      "selected_component_area": 76101,
-      "selected_component_bbox": [
-        143,
-        59,
-        448,
-        550
-      ],
-      "crop_bbox": [
-        143,
-        59,
-        448,
-        550
-      ],
-      "edge_touch": false,
       "output_size": [
         198,
         319
@@ -170,6 +59,5 @@
         104
       ]
     }
-  ],
-  "edge_touch_frames": []
+  ]
 }

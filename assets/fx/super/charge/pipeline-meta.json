@@ -1,53 +1,13 @@
 {
-  "target": "asset",
-  "mode": "charge",
-  "prompt": "",
-  "role": "",
-  "input": "/tmp/fx-super-burst-despill-20260731/charge-clean.png",
-  "threshold": 40,
-  "edge_threshold": 40,
-  "duration": 120,
   "rows": 2,
   "cols": 2,
   "cell_size": 512,
-  "fit_scale": 0.85,
-  "trim_border": 4,
-  "edge_clean_depth": 3,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "all",
-  "component_padding": 0,
-  "min_component_area": 1,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "charge-1",
-    "charge-2",
-    "charge-3",
-    "charge-4"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        627,
-        627
-      ],
-      "component_mode": "all",
-      "component_count": 71,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        186,
-        32,
-        480,
-        600
-      ],
-      "edge_touch": false,
       "output_size": [
         225,
         435
@@ -62,23 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        627,
-        0,
-        1254,
-        627
-      ],
-      "component_mode": "all",
-      "component_count": 71,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        143,
-        32,
-        454,
-        600
-      ],
-      "edge_touch": false,
       "output_size": [
         238,
         435
@@ -93,23 +36,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        627,
-        627,
-        1254
-      ],
-      "component_mode": "all",
-      "component_count": 95,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        184,
-        26,
-        491,
-        570
-      ],
-      "edge_touch": false,
       "output_size": [
         235,
         416
@@ -124,23 +50,6 @@
         1,
         1
       ],
-      "source_box": [
-        627,
-        627,
-        1254,
-        1254
-      ],
-      "component_mode": "all",
-      "component_count": 78,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        133,
-        16,
-        456,
-        570
-      ],
-      "edge_touch": false,
       "output_size": [
         247,
         424
@@ -150,7 +59,5 @@
         50
       ]
     }
-  ],
-  "edge_touch_frames": [],
-  "edge_touch": []
+  ]
 }

@@ -1,60 +1,13 @@
 {
-  "target": "player",
-  "mode": "walk",
-  "prompt": "",
-  "role": "",
-  "input": "games/barnyard-brawler-desktop/assets/fighters/sprocket/walk/raw-sheet-clean.png",
-  "threshold": 40,
-  "edge_threshold": 40,
-  "duration": 200,
   "rows": 3,
   "cols": 2,
   "cell_size": 512,
-  "fit_scale": 0.85,
-  "trim_border": 4,
-  "edge_clean_depth": 3,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "largest",
-  "component_padding": 0,
-  "min_component_area": 1,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "walk-1",
-    "walk-2",
-    "walk-3",
-    "walk-4",
-    "walk-5",
-    "walk-6"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        512,
-        512
-      ],
-      "component_mode": "largest",
-      "component_count": 4,
-      "selected_component_area": 67515,
-      "selected_component_bbox": [
-        79,
-        75,
-        438,
-        504
-      ],
-      "crop_bbox": [
-        79,
-        75,
-        438,
-        504
-      ],
-      "edge_touch": false,
       "output_size": [
         353,
         422
@@ -69,28 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        512,
-        0,
-        1024,
-        512
-      ],
-      "component_mode": "largest",
-      "component_count": 4,
-      "selected_component_area": 64502,
-      "selected_component_bbox": [
-        77,
-        75,
-        349,
-        504
-      ],
-      "crop_bbox": [
-        77,
-        75,
-        349,
-        504
-      ],
-      "edge_touch": false,
       "output_size": [
         267,
         422
@@ -105,28 +36,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        512,
-        512,
-        1024
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 67158,
-      "selected_component_bbox": [
-        77,
-        61,
-        355,
-        494
-      ],
-      "crop_bbox": [
-        77,
-        61,
-        355,
-        494
-      ],
-      "edge_touch": false,
       "output_size": [
         273,
         426
@@ -141,28 +50,6 @@
         1,
         1
       ],
-      "source_box": [
-        512,
-        512,
-        1024,
-        1024
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 68899,
-      "selected_component_bbox": [
-        55,
-        65,
-        429,
-        493
-      ],
-      "crop_bbox": [
-        55,
-        65,
-        429,
-        493
-      ],
-      "edge_touch": false,
       "output_size": [
         368,
         421
@@ -177,28 +64,6 @@
         2,
         0
       ],
-      "source_box": [
-        0,
-        1024,
-        512,
-        1536
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 64377,
-      "selected_component_bbox": [
-        86,
-        9,
-        360,
-        451
-      ],
-      "crop_bbox": [
-        86,
-        9,
-        360,
-        451
-      ],
-      "edge_touch": false,
       "output_size": [
         269,
         435
@@ -213,28 +78,6 @@
         2,
         1
       ],
-      "source_box": [
-        512,
-        1024,
-        1024,
-        1536
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 70546,
-      "selected_component_bbox": [
-        59,
-        17,
-        438,
-        451
-      ],
-      "crop_bbox": [
-        59,
-        17,
-        438,
-        451
-      ],
-      "edge_touch": false,
       "output_size": [
         373,
         427
@@ -244,32 +87,5 @@
         47
       ]
     }
-  ],
-  "edge_touch_frames": [],
-  "edge_touch": [],
-  "despill": "3px inner alpha-edge band: qualifying magenta RGB replaced from nearest non-qualifying opaque interior pixel; alpha unchanged",
-  "magenta_overall_percent_per_frame": [
-    0.003026,
-    0.0,
-    0.02741,
-    0.013344,
-    0.0,
-    0.00579
-  ],
-  "magenta_edge_band_percent_per_frame": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-  ],
-  "feet_line_rows": [
-    473,
-    473,
-    473,
-    473,
-    473,
-    473
   ]
 }

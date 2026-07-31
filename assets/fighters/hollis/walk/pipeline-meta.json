@@ -1,60 +1,13 @@
 {
-  "target": "player",
-  "mode": "walk",
-  "prompt": "",
-  "role": "",
-  "input": "games/barnyard-brawler-desktop/assets/fighters/hollis/walk/raw-sheet-clean.png",
-  "threshold": 40,
-  "edge_threshold": 40,
-  "duration": 200,
   "rows": 2,
   "cols": 3,
   "cell_size": 512,
-  "fit_scale": 0.68,
-  "trim_border": 4,
-  "edge_clean_depth": 3,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "largest",
-  "component_padding": 0,
-  "min_component_area": 1,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "walk-1",
-    "walk-2",
-    "walk-3",
-    "walk-4",
-    "walk-5",
-    "walk-6"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        418,
-        627
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 89396,
-      "selected_component_bbox": [
-        53,
-        123,
-        410,
-        572
-      ],
-      "crop_bbox": [
-        53,
-        123,
-        410,
-        572
-      ],
-      "edge_touch": false,
       "output_size": [
         271,
         342
@@ -69,28 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        418,
-        0,
-        836,
-        627
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 81252,
-      "selected_component_bbox": [
-        72,
-        123,
-        388,
-        574
-      ],
-      "crop_bbox": [
-        72,
-        123,
-        388,
-        574
-      ],
-      "edge_touch": false,
       "output_size": [
         240,
         343
@@ -105,28 +36,6 @@
         0,
         2
       ],
-      "source_box": [
-        836,
-        0,
-        1254,
-        627
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 86762,
-      "selected_component_bbox": [
-        41,
-        117,
-        387,
-        573
-      ],
-      "crop_bbox": [
-        41,
-        117,
-        387,
-        573
-      ],
-      "edge_touch": false,
       "output_size": [
         263,
         347
@@ -141,28 +50,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        627,
-        418,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 89647,
-      "selected_component_bbox": [
-        60,
-        65,
-        410,
-        522
-      ],
-      "crop_bbox": [
-        60,
-        65,
-        410,
-        522
-      ],
-      "edge_touch": false,
       "output_size": [
         266,
         348
@@ -177,28 +64,6 @@
         1,
         1
       ],
-      "source_box": [
-        418,
-        627,
-        836,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 81757,
-      "selected_component_bbox": [
-        74,
-        72,
-        372,
-        524
-      ],
-      "crop_bbox": [
-        74,
-        72,
-        372,
-        524
-      ],
-      "edge_touch": false,
       "output_size": [
         227,
         344
@@ -213,28 +78,6 @@
         1,
         2
       ],
-      "source_box": [
-        836,
-        627,
-        1254,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 89642,
-      "selected_component_bbox": [
-        18,
-        66,
-        377,
-        522
-      ],
-      "crop_bbox": [
-        18,
-        66,
-        377,
-        522
-      ],
-      "edge_touch": false,
       "output_size": [
         273,
         347
@@ -244,7 +87,5 @@
         84
       ]
     }
-  ],
-  "edge_touch_frames": [],
-  "edge_touch": []
+  ]
 }

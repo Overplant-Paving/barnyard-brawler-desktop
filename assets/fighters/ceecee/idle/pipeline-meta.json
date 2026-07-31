@@ -1,58 +1,13 @@
 {
-  "target": "player",
-  "mode": "idle",
-  "prompt": "",
-  "role": "",
-  "input": "/tmp/ceecee-despill-20260731/idle-clean.png",
-  "threshold": 0,
-  "edge_threshold": 0,
-  "duration": 200,
   "rows": 2,
   "cols": 2,
   "cell_size": 512,
-  "fit_scale": 0.7,
-  "trim_border": 4,
-  "edge_clean_depth": 3,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "largest",
-  "component_padding": 0,
-  "min_component_area": 1,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "idle-1",
-    "idle-2",
-    "idle-3",
-    "idle-4"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        627,
-        627
-      ],
-      "component_mode": "largest",
-      "component_count": 5,
-      "selected_component_area": 93567,
-      "selected_component_bbox": [
-        173,
-        92,
-        499,
-        578
-      ],
-      "crop_bbox": [
-        173,
-        92,
-        499,
-        578
-      ],
-      "edge_touch": false,
       "output_size": [
         240,
         358
@@ -67,28 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        627,
-        0,
-        1254,
-        627
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 95602,
-      "selected_component_bbox": [
-        98,
-        97,
-        441,
-        578
-      ],
-      "crop_bbox": [
-        98,
-        97,
-        441,
-        578
-      ],
-      "edge_touch": false,
       "output_size": [
         252,
         354
@@ -103,28 +36,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        627,
-        627,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 4,
-      "selected_component_area": 97406,
-      "selected_component_bbox": [
-        163,
-        72,
-        515,
-        556
-      ],
-      "crop_bbox": [
-        163,
-        72,
-        515,
-        556
-      ],
-      "edge_touch": false,
       "output_size": [
         259,
         356
@@ -139,28 +50,6 @@
         1,
         1
       ],
-      "source_box": [
-        627,
-        627,
-        1254,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 2,
-      "selected_component_area": 94184,
-      "selected_component_bbox": [
-        103,
-        77,
-        435,
-        558
-      ],
-      "crop_bbox": [
-        103,
-        77,
-        435,
-        558
-      ],
-      "edge_touch": false,
       "output_size": [
         244,
         354
@@ -170,6 +59,5 @@
         82
       ]
     }
-  ],
-  "edge_touch_frames": []
+  ]
 }

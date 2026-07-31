@@ -1,63 +1,13 @@
 {
-  "target": "asset",
-  "mode": "custom_grid",
-  "prompt": "",
-  "role": "",
-  "input": "games/barnyard-brawler-desktop/assets/ui/portraits/raw-sheet-alpha-source.png",
-  "threshold": 40,
-  "edge_threshold": 40,
-  "duration": 200,
   "rows": 3,
   "cols": 3,
   "cell_size": 512,
-  "fit_scale": 0.85,
-  "trim_border": 4,
-  "edge_clean_depth": 3,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "largest",
-  "component_padding": 0,
-  "min_component_area": 32,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "custom_grid-1",
-    "custom_grid-2",
-    "custom_grid-3",
-    "custom_grid-4",
-    "custom_grid-5",
-    "custom_grid-6",
-    "custom_grid-7",
-    "custom_grid-8",
-    "custom_grid-9"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        418,
-        418
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 61380,
-      "selected_component_bbox": [
-        57,
-        69,
-        386,
-        386
-      ],
-      "crop_bbox": [
-        57,
-        69,
-        386,
-        386
-      ],
-      "edge_touch": false,
       "output_size": [
         413,
         398
@@ -72,28 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        418,
-        0,
-        836,
-        418
-      ],
-      "component_mode": "largest",
-      "component_count": 2,
-      "selected_component_area": 64201,
-      "selected_component_bbox": [
-        32,
-        65,
-        362,
-        386
-      ],
-      "crop_bbox": [
-        32,
-        65,
-        362,
-        386
-      ],
-      "edge_touch": false,
       "output_size": [
         415,
         403
@@ -108,28 +36,6 @@
         0,
         2
       ],
-      "source_box": [
-        836,
-        0,
-        1254,
-        418
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 71271,
-      "selected_component_bbox": [
-        24,
-        83,
-        359,
-        384
-      ],
-      "crop_bbox": [
-        24,
-        83,
-        359,
-        384
-      ],
-      "edge_touch": false,
       "output_size": [
         421,
         378
@@ -144,28 +50,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        418,
-        418,
-        836
-      ],
-      "component_mode": "largest",
-      "component_count": 3,
-      "selected_component_area": 53586,
-      "selected_component_bbox": [
-        51,
-        57,
-        300,
-        375
-      ],
-      "crop_bbox": [
-        51,
-        57,
-        300,
-        375
-      ],
-      "edge_touch": false,
       "output_size": [
         313,
         399
@@ -180,28 +64,6 @@
         1,
         1
       ],
-      "source_box": [
-        418,
-        418,
-        836,
-        836
-      ],
-      "component_mode": "largest",
-      "component_count": 2,
-      "selected_component_area": 81588,
-      "selected_component_bbox": [
-        24,
-        64,
-        370,
-        376
-      ],
-      "crop_bbox": [
-        24,
-        64,
-        370,
-        376
-      ],
-      "edge_touch": false,
       "output_size": [
         435,
         392
@@ -216,28 +78,6 @@
         1,
         2
       ],
-      "source_box": [
-        836,
-        418,
-        1254,
-        836
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 60409,
-      "selected_component_bbox": [
-        26,
-        44,
-        315,
-        378
-      ],
-      "crop_bbox": [
-        26,
-        44,
-        315,
-        378
-      ],
-      "edge_touch": false,
       "output_size": [
         363,
         420
@@ -252,28 +92,6 @@
         2,
         0
       ],
-      "source_box": [
-        0,
-        836,
-        418,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 49528,
-      "selected_component_bbox": [
-        97,
-        30,
-        322,
-        341
-      ],
-      "crop_bbox": [
-        97,
-        30,
-        322,
-        341
-      ],
-      "edge_touch": false,
       "output_size": [
         283,
         391
@@ -288,28 +106,6 @@
         2,
         1
       ],
-      "source_box": [
-        418,
-        836,
-        836,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 42823,
-      "selected_component_bbox": [
-        69,
-        36,
-        335,
-        331
-      ],
-      "crop_bbox": [
-        69,
-        36,
-        335,
-        331
-      ],
-      "edge_touch": false,
       "output_size": [
         334,
         371
@@ -324,28 +120,6 @@
         2,
         2
       ],
-      "source_box": [
-        836,
-        836,
-        1254,
-        1254
-      ],
-      "component_mode": "largest",
-      "component_count": 1,
-      "selected_component_area": 28403,
-      "selected_component_bbox": [
-        58,
-        44,
-        324,
-        327
-      ],
-      "crop_bbox": [
-        58,
-        44,
-        324,
-        327
-      ],
-      "edge_touch": false,
       "output_size": [
         334,
         355
@@ -355,57 +129,5 @@
         119
       ]
     }
-  ],
-  "edge_touch_frames": [],
-  "edge_touch": [],
-  "dark_magenta_fringe_test": "alpha > 16; red > 60; blue > 60; green <= red - 18; green <= blue - 18",
-  "dark_magenta_fringe_limit_percent": 0.4,
-  "dark_magenta_fringe_qc": [
-    {
-      "frame": "custom_grid-1.png",
-      "dark_magenta_fringe_percent": 0.1882,
-      "pass": true
-    },
-    {
-      "frame": "custom_grid-2.png",
-      "dark_magenta_fringe_percent": 0.0458,
-      "pass": true
-    },
-    {
-      "frame": "custom_grid-3.png",
-      "dark_magenta_fringe_percent": 0.034,
-      "pass": true
-    },
-    {
-      "frame": "custom_grid-4.png",
-      "dark_magenta_fringe_percent": 0.1991,
-      "pass": true
-    },
-    {
-      "frame": "custom_grid-5.png",
-      "dark_magenta_fringe_percent": 0.1438,
-      "pass": true
-    },
-    {
-      "frame": "custom_grid-6.png",
-      "dark_magenta_fringe_percent": 0.1665,
-      "pass": true
-    },
-    {
-      "frame": "custom_grid-7.png",
-      "dark_magenta_fringe_percent": 0.0154,
-      "pass": true
-    },
-    {
-      "frame": "custom_grid-8.png",
-      "dark_magenta_fringe_percent": 0.1785,
-      "pass": true
-    },
-    {
-      "frame": "custom_grid-9.png",
-      "dark_magenta_fringe_percent": 0.1015,
-      "pass": true
-    }
-  ],
-  "despill": "existing-alpha extraction at threshold 40; effective 1px alpha erosion retaining alpha>0 bbox; magenta-biased outer 2px pulled from adjacent inward non-contaminated opaque color"
+  ]
 }

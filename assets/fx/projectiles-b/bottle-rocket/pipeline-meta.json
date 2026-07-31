@@ -1,53 +1,13 @@
 {
-  "target": "asset",
-  "mode": "projectile",
-  "prompt": "",
-  "role": "",
-  "input": "raw-sheet-clean.png",
-  "threshold": 40,
-  "edge_threshold": 40,
-  "duration": 200,
   "rows": 2,
   "cols": 2,
   "cell_size": 512,
-  "fit_scale": 0.85,
-  "trim_border": 4,
-  "edge_clean_depth": 5,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "all",
-  "component_padding": 0,
-  "min_component_area": 1,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "bottle-rocket-1",
-    "bottle-rocket-2",
-    "bottle-rocket-3",
-    "bottle-rocket-4"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        627,
-        627
-      ],
-      "component_mode": "all",
-      "component_count": 1,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        112,
-        241,
-        571,
-        354
-      ],
-      "edge_touch": false,
       "output_size": [
         425,
         104
@@ -62,23 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        627,
-        0,
-        1254,
-        627
-      ],
-      "component_mode": "all",
-      "component_count": 4,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        74,
-        245,
-        521,
-        358
-      ],
-      "edge_touch": false,
       "output_size": [
         413,
         104
@@ -93,23 +36,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        627,
-        627,
-        1254
-      ],
-      "component_mode": "all",
-      "component_count": 3,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        101,
-        212,
-        571,
-        325
-      ],
-      "edge_touch": false,
       "output_size": [
         435,
         104
@@ -124,23 +50,6 @@
         1,
         1
       ],
-      "source_box": [
-        627,
-        627,
-        1254,
-        1254
-      ],
-      "component_mode": "all",
-      "component_count": 3,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        54,
-        217,
-        521,
-        330
-      ],
-      "edge_touch": false,
       "output_size": [
         432,
         104
@@ -150,72 +59,5 @@
         370
       ]
     }
-  ],
-  "edge_touch_frames": [],
-  "edge_touch": [],
-  "reject_edge_touch": true,
-  "qc": {
-    "magenta_fringe_limit_percent": 0.1,
-    "frames": [
-      {
-        "frame": "projectile-1.png",
-        "magenta_fringe_percent": 0.0,
-        "edge_touch": false
-      },
-      {
-        "frame": "projectile-2.png",
-        "magenta_fringe_percent": 0.0,
-        "edge_touch": false
-      },
-      {
-        "frame": "projectile-3.png",
-        "magenta_fringe_percent": 0.0,
-        "edge_touch": false
-      },
-      {
-        "frame": "projectile-4.png",
-        "magenta_fringe_percent": 0.0,
-        "edge_touch": false
-      }
-    ]
-  },
-  "despill_qc": {
-    "test": "alpha > 16; red and blue > 60; green at least 18 below both red and blue",
-    "edge_band_pixels": 3,
-    "scope": "edge-only; bottle-rocket intentional rose smoke component preserved and excluded from contamination classification",
-    "frames": [
-      {
-        "frame": "bottle-rocket-1.png",
-        "edge_band_percent": 0.0,
-        "interior_percent": 0.0,
-        "full_edge_including_intentional_smoke_percent": 16.7737,
-        "intentional_smoke_preserved": true,
-        "edge_touch": false
-      },
-      {
-        "frame": "bottle-rocket-2.png",
-        "edge_band_percent": 0.0,
-        "interior_percent": 0.0,
-        "full_edge_including_intentional_smoke_percent": 16.4616,
-        "intentional_smoke_preserved": true,
-        "edge_touch": false
-      },
-      {
-        "frame": "bottle-rocket-3.png",
-        "edge_band_percent": 0.0,
-        "interior_percent": 0.0,
-        "full_edge_including_intentional_smoke_percent": 18.9769,
-        "intentional_smoke_preserved": true,
-        "edge_touch": false
-      },
-      {
-        "frame": "bottle-rocket-4.png",
-        "edge_band_percent": 0.0,
-        "interior_percent": 0.0,
-        "full_edge_including_intentional_smoke_percent": 15.6825,
-        "intentional_smoke_preserved": true,
-        "edge_touch": false
-      }
-    ]
-  }
+  ]
 }

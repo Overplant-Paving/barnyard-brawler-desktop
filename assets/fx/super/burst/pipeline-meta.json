@@ -1,55 +1,13 @@
 {
-  "target": "asset",
-  "mode": "explode",
-  "prompt": "",
-  "role": "",
-  "input": "/tmp/fx-super-burst-despill-20260731/burst-clean.png",
-  "threshold": 40,
-  "edge_threshold": 40,
-  "duration": 100,
   "rows": 3,
   "cols": 2,
   "cell_size": 512,
-  "fit_scale": 0.85,
-  "trim_border": 4,
-  "edge_clean_depth": 3,
-  "align": "feet",
-  "shared_scale": true,
-  "component_mode": "all",
-  "component_padding": 0,
-  "min_component_area": 1,
-  "edge_touch_margin": 0,
-  "frame_labels": [
-    "burst-1",
-    "burst-2",
-    "burst-3",
-    "burst-4",
-    "burst-5",
-    "burst-6"
-  ],
   "frames": [
     {
       "grid": [
         0,
         0
       ],
-      "source_box": [
-        0,
-        0,
-        627,
-        418
-      ],
-      "component_mode": "all",
-      "component_count": 2,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        268,
-        162,
-        381,
-        272
-      ],
-      "edge_touch": false,
       "output_size": [
         115,
         112
@@ -64,23 +22,6 @@
         0,
         1
       ],
-      "source_box": [
-        627,
-        0,
-        1254,
-        418
-      ],
-      "component_mode": "all",
-      "component_count": 10,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        165,
-        97,
-        381,
-        316
-      ],
-      "edge_touch": false,
       "output_size": [
         220,
         223
@@ -95,23 +36,6 @@
         1,
         0
       ],
-      "source_box": [
-        0,
-        418,
-        627,
-        836
-      ],
-      "component_mode": "all",
-      "component_count": 10,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        165,
-        53,
-        489,
-        324
-      ],
-      "edge_touch": false,
       "output_size": [
         330,
         276
@@ -126,23 +50,6 @@
         1,
         1
       ],
-      "source_box": [
-        627,
-        418,
-        1254,
-        836
-      ],
-      "component_mode": "all",
-      "component_count": 44,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        61,
-        2,
-        488,
-        376
-      ],
-      "edge_touch": false,
       "output_size": [
         435,
         381
@@ -157,23 +64,6 @@
         2,
         0
       ],
-      "source_box": [
-        0,
-        836,
-        627,
-        1254
-      ],
-      "component_mode": "all",
-      "component_count": 48,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        178,
-        49,
-        477,
-        318
-      ],
-      "edge_touch": false,
       "output_size": [
         304,
         274
@@ -188,23 +78,6 @@
         2,
         1
       ],
-      "source_box": [
-        627,
-        836,
-        1254,
-        1254
-      ],
-      "component_mode": "all",
-      "component_count": 24,
-      "selected_component_area": null,
-      "selected_component_bbox": null,
-      "crop_bbox": [
-        162,
-        95,
-        395,
-        306
-      ],
-      "edge_touch": false,
       "output_size": [
         237,
         215
@@ -214,7 +87,5 @@
         259
       ]
     }
-  ],
-  "edge_touch_frames": [],
-  "edge_touch": []
+  ]
 }
