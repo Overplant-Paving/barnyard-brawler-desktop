@@ -1,0 +1,220 @@
+{
+  "target": "asset",
+  "mode": "attack",
+  "prompt": "",
+  "role": "",
+  "input": "assets/fighters/jubal/strike/raw-sheet-clean.png",
+  "threshold": 1,
+  "edge_threshold": 1,
+  "duration": 90,
+  "rows": 3,
+  "cols": 2,
+  "cell_size": 512,
+  "fit_scale": 0.85,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "feet",
+  "shared_scale": true,
+  "component_mode": "all",
+  "component_padding": 0,
+  "min_component_area": 20,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "strike-1",
+    "strike-2",
+    "strike-3",
+    "strike-4",
+    "strike-5",
+    "strike-6"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        418
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        166,
+        26,
+        439,
+        406
+      ],
+      "edge_touch": false,
+      "output_size": [
+        277,
+        386
+      ],
+      "paste_position": [
+        117,
+        88
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        418
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        132,
+        32,
+        488,
+        407
+      ],
+      "edge_touch": false,
+      "output_size": [
+        361,
+        381
+      ],
+      "paste_position": [
+        75,
+        93
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        418,
+        627,
+        836
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        194,
+        21,
+        540,
+        396
+      ],
+      "edge_touch": false,
+      "output_size": [
+        351,
+        381
+      ],
+      "paste_position": [
+        80,
+        93
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        418,
+        1254,
+        836
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        125,
+        23,
+        553,
+        396
+      ],
+      "edge_touch": false,
+      "output_size": [
+        435,
+        379
+      ],
+      "paste_position": [
+        38,
+        95
+      ]
+    },
+    {
+      "grid": [
+        2,
+        0
+      ],
+      "source_box": [
+        0,
+        836,
+        627,
+        1254
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        216,
+        12,
+        430,
+        378
+      ],
+      "edge_touch": false,
+      "output_size": [
+        217,
+        372
+      ],
+      "paste_position": [
+        147,
+        102
+      ]
+    },
+    {
+      "grid": [
+        2,
+        1
+      ],
+      "source_box": [
+        627,
+        836,
+        1254,
+        1254
+      ],
+      "component_mode": "all",
+      "component_count": 1,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        173,
+        8,
+        377,
+        383
+      ],
+      "edge_touch": false,
+      "output_size": [
+        207,
+        381
+      ],
+      "paste_position": [
+        152,
+        93
+      ]
+    }
+  ],
+  "edge_touch_frames": [],
+  "edge_touch": []
+}

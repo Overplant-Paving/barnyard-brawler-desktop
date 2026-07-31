@@ -1,0 +1,279 @@
+{
+  "target": "player",
+  "mode": "walk",
+  "prompt": "",
+  "role": "",
+  "input": "games/barnyard-brawler-desktop/assets/fighters/orbin/walk/raw-sheet-clean.png",
+  "threshold": 40,
+  "edge_threshold": 40,
+  "duration": 200,
+  "rows": 3,
+  "cols": 2,
+  "cell_size": 512,
+  "fit_scale": 0.85,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "feet",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "walk-1",
+    "walk-2",
+    "walk-3",
+    "walk-4",
+    "walk-5",
+    "walk-6"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        418
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 48147,
+      "selected_component_bbox": [
+        158,
+        15,
+        450,
+        410
+      ],
+      "crop_bbox": [
+        158,
+        15,
+        450,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        316,
+        427
+      ],
+      "paste_position": [
+        98,
+        47
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        418
+      ],
+      "component_mode": "largest",
+      "component_count": 2,
+      "selected_component_area": 48029,
+      "selected_component_bbox": [
+        100,
+        17,
+        405,
+        410
+      ],
+      "crop_bbox": [
+        100,
+        17,
+        405,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        330,
+        425
+      ],
+      "paste_position": [
+        91,
+        49
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        418,
+        627,
+        836
+      ],
+      "component_mode": "largest",
+      "component_count": 4,
+      "selected_component_area": 47697,
+      "selected_component_bbox": [
+        179,
+        8,
+        439,
+        407
+      ],
+      "crop_bbox": [
+        179,
+        8,
+        439,
+        407
+      ],
+      "edge_touch": false,
+      "output_size": [
+        281,
+        431
+      ],
+      "paste_position": [
+        115,
+        43
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        418,
+        1254,
+        836
+      ],
+      "component_mode": "largest",
+      "component_count": 6,
+      "selected_component_area": 48123,
+      "selected_component_bbox": [
+        70,
+        15,
+        417,
+        410
+      ],
+      "crop_bbox": [
+        70,
+        15,
+        417,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        375,
+        427
+      ],
+      "paste_position": [
+        68,
+        47
+      ]
+    },
+    {
+      "grid": [
+        2,
+        0
+      ],
+      "source_box": [
+        0,
+        836,
+        627,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 4,
+      "selected_component_area": 46556,
+      "selected_component_bbox": [
+        187,
+        8,
+        444,
+        410
+      ],
+      "crop_bbox": [
+        187,
+        8,
+        444,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        278,
+        435
+      ],
+      "paste_position": [
+        117,
+        39
+      ]
+    },
+    {
+      "grid": [
+        2,
+        1
+      ],
+      "source_box": [
+        627,
+        836,
+        1254,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 47122,
+      "selected_component_bbox": [
+        127,
+        8,
+        377,
+        410
+      ],
+      "crop_bbox": [
+        127,
+        8,
+        377,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        270,
+        435
+      ],
+      "paste_position": [
+        121,
+        39
+      ]
+    }
+  ],
+  "edge_touch_frames": [],
+  "edge_touch": [],
+  "strict_magenta_test": "alpha > 16; red > 60; blue > 60; green <= red-18; green <= blue-18",
+  "strict_magenta_sheet_percent": 0.1768143449378153,
+  "strict_magenta_frame_qc": [
+    {
+      "file": "walk-1.png",
+      "strict_magenta_percent": 0.22635567365416792
+    },
+    {
+      "file": "walk-2.png",
+      "strict_magenta_percent": 0.11086255023459307
+    },
+    {
+      "file": "walk-3.png",
+      "strict_magenta_percent": 0.140522744609949
+    },
+    {
+      "file": "walk-4.png",
+      "strict_magenta_percent": 0.1897083234526915
+    },
+    {
+      "file": "walk-5.png",
+      "strict_magenta_percent": 0.23971559167089893
+    },
+    {
+      "file": "walk-6.png",
+      "strict_magenta_percent": 0.1539895449203712
+    }
+  ],
+  "despill": "2px alpha-edge erosion/feather plus adjacent-opaque-color pull through remaining inner edge residue"
+}

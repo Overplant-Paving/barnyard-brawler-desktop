@@ -1,0 +1,255 @@
+{
+  "target": "player",
+  "mode": "walk",
+  "prompt": "",
+  "role": "",
+  "input": "games/barnyard-brawler-desktop/assets/fighters/delphie/walk/raw-sheet-clean.png",
+  "threshold": 40,
+  "edge_threshold": 40,
+  "duration": 200,
+  "rows": 3,
+  "cols": 2,
+  "cell_size": 512,
+  "fit_scale": 0.78,
+  "trim_border": 4,
+  "edge_clean_depth": 8,
+  "align": "feet",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "walk-1",
+    "walk-2",
+    "walk-3",
+    "walk-4",
+    "walk-5",
+    "walk-6"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        418
+      ],
+      "component_mode": "largest",
+      "component_count": 353,
+      "selected_component_area": 59859,
+      "selected_component_bbox": [
+        159,
+        40,
+        459,
+        390
+      ],
+      "crop_bbox": [
+        159,
+        40,
+        459,
+        390
+      ],
+      "edge_touch": false,
+      "output_size": [
+        342,
+        399
+      ],
+      "paste_position": [
+        85,
+        57
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        418
+      ],
+      "component_mode": "largest",
+      "component_count": 281,
+      "selected_component_area": 57249,
+      "selected_component_bbox": [
+        168,
+        40,
+        451,
+        390
+      ],
+      "crop_bbox": [
+        168,
+        40,
+        451,
+        390
+      ],
+      "edge_touch": false,
+      "output_size": [
+        322,
+        399
+      ],
+      "paste_position": [
+        95,
+        57
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        418,
+        627,
+        836
+      ],
+      "component_mode": "largest",
+      "component_count": 320,
+      "selected_component_area": 57002,
+      "selected_component_bbox": [
+        166,
+        40,
+        452,
+        390
+      ],
+      "crop_bbox": [
+        166,
+        40,
+        452,
+        390
+      ],
+      "edge_touch": false,
+      "output_size": [
+        326,
+        399
+      ],
+      "paste_position": [
+        93,
+        57
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        418,
+        1254,
+        836
+      ],
+      "component_mode": "largest",
+      "component_count": 256,
+      "selected_component_area": 49536,
+      "selected_component_bbox": [
+        165,
+        40,
+        453,
+        390
+      ],
+      "crop_bbox": [
+        165,
+        40,
+        453,
+        390
+      ],
+      "edge_touch": false,
+      "output_size": [
+        328,
+        399
+      ],
+      "paste_position": [
+        92,
+        57
+      ]
+    },
+    {
+      "grid": [
+        2,
+        0
+      ],
+      "source_box": [
+        0,
+        836,
+        627,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 171,
+      "selected_component_area": 42693,
+      "selected_component_bbox": [
+        198,
+        40,
+        420,
+        390
+      ],
+      "crop_bbox": [
+        198,
+        40,
+        420,
+        390
+      ],
+      "edge_touch": false,
+      "output_size": [
+        253,
+        399
+      ],
+      "paste_position": [
+        129,
+        57
+      ]
+    },
+    {
+      "grid": [
+        2,
+        1
+      ],
+      "source_box": [
+        627,
+        836,
+        1254,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 229,
+      "selected_component_area": 43860,
+      "selected_component_bbox": [
+        169,
+        40,
+        450,
+        390
+      ],
+      "crop_bbox": [
+        169,
+        40,
+        450,
+        390
+      ],
+      "edge_touch": false,
+      "output_size": [
+        320,
+        399
+      ],
+      "paste_position": [
+        96,
+        57
+      ]
+    }
+  ],
+  "edge_touch_frames": [],
+  "edge_touch": [],
+  "despill": {
+    "edge_erosion_px": 1,
+    "edge_feather_px": 1,
+    "test": "alpha>16, red>60, blue>60, green<=red-18, green<=blue-18"
+  }
+}

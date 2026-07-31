@@ -1,0 +1,176 @@
+{
+  "target": "player",
+  "mode": "guard",
+  "prompt": "",
+  "role": "",
+  "input": "games/barnyard-brawler-desktop/assets/fighters/delphie/guard/raw-sheet-clean.png",
+  "threshold": 40,
+  "edge_threshold": 40,
+  "duration": 200,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 512,
+  "fit_scale": 0.85,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "feet",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "guard-1",
+    "guard-2",
+    "guard-3",
+    "guard-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 89885,
+      "selected_component_bbox": [
+        118,
+        55,
+        525,
+        538
+      ],
+      "crop_bbox": [
+        118,
+        55,
+        525,
+        538
+      ],
+      "edge_touch": false,
+      "output_size": [
+        366,
+        435
+      ],
+      "paste_position": [
+        73,
+        39
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 85748,
+      "selected_component_bbox": [
+        107,
+        55,
+        494,
+        538
+      ],
+      "crop_bbox": [
+        107,
+        55,
+        494,
+        538
+      ],
+      "edge_touch": false,
+      "output_size": [
+        348,
+        435
+      ],
+      "paste_position": [
+        82,
+        39
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 2,
+      "selected_component_area": 85620,
+      "selected_component_bbox": [
+        204,
+        36,
+        593,
+        516
+      ],
+      "crop_bbox": [
+        204,
+        36,
+        593,
+        516
+      ],
+      "edge_touch": false,
+      "output_size": [
+        350,
+        432
+      ],
+      "paste_position": [
+        81,
+        42
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 88505,
+      "selected_component_bbox": [
+        90,
+        43,
+        492,
+        526
+      ],
+      "crop_bbox": [
+        90,
+        43,
+        492,
+        526
+      ],
+      "edge_touch": false,
+      "output_size": [
+        362,
+        435
+      ],
+      "paste_position": [
+        75,
+        39
+      ]
+    }
+  ],
+  "edge_touch_frames": [],
+  "edge_touch": []
+}

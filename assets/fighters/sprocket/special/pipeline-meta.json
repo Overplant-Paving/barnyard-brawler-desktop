@@ -1,0 +1,250 @@
+{
+  "target": "player",
+  "mode": "special",
+  "prompt": "",
+  "role": "",
+  "input": "assets/fighters/sprocket/special/raw-sheet-clean.png",
+  "threshold": 40,
+  "edge_threshold": 40,
+  "duration": 200,
+  "rows": 3,
+  "cols": 2,
+  "cell_size": 512,
+  "fit_scale": 0.85,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "feet",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "special-1",
+    "special-2",
+    "special-3",
+    "special-4",
+    "special-5",
+    "special-6"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 68541,
+      "selected_component_bbox": [
+        90,
+        96,
+        421,
+        469
+      ],
+      "crop_bbox": [
+        90,
+        96,
+        421,
+        469
+      ],
+      "edge_touch": false,
+      "output_size": [
+        354,
+        399
+      ],
+      "paste_position": [
+        79,
+        75
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 67030,
+      "selected_component_bbox": [
+        58,
+        96,
+        374,
+        469
+      ],
+      "crop_bbox": [
+        58,
+        96,
+        374,
+        469
+      ],
+      "edge_touch": false,
+      "output_size": [
+        338,
+        399
+      ],
+      "paste_position": [
+        87,
+        75
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "component_mode": "largest",
+      "component_count": 2,
+      "selected_component_area": 69391,
+      "selected_component_bbox": [
+        65,
+        56,
+        469,
+        428
+      ],
+      "crop_bbox": [
+        65,
+        56,
+        469,
+        428
+      ],
+      "edge_touch": false,
+      "output_size": [
+        433,
+        398
+      ],
+      "paste_position": [
+        39,
+        76
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 69602,
+      "selected_component_bbox": [
+        29,
+        60,
+        435,
+        431
+      ],
+      "crop_bbox": [
+        29,
+        60,
+        435,
+        431
+      ],
+      "edge_touch": false,
+      "output_size": [
+        435,
+        397
+      ],
+      "paste_position": [
+        38,
+        77
+      ]
+    },
+    {
+      "grid": [
+        2,
+        0
+      ],
+      "source_box": [
+        0,
+        1024,
+        512,
+        1536
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 69163,
+      "selected_component_bbox": [
+        65,
+        11,
+        464,
+        385
+      ],
+      "crop_bbox": [
+        65,
+        11,
+        464,
+        385
+      ],
+      "edge_touch": false,
+      "output_size": [
+        427,
+        400
+      ],
+      "paste_position": [
+        42,
+        74
+      ]
+    },
+    {
+      "grid": [
+        2,
+        1
+      ],
+      "source_box": [
+        512,
+        1024,
+        1024,
+        1536
+      ],
+      "component_mode": "largest",
+      "component_count": 1,
+      "selected_component_area": 65264,
+      "selected_component_bbox": [
+        53,
+        23,
+        371,
+        387
+      ],
+      "crop_bbox": [
+        53,
+        23,
+        371,
+        387
+      ],
+      "edge_touch": false,
+      "output_size": [
+        340,
+        390
+      ],
+      "paste_position": [
+        86,
+        84
+      ]
+    }
+  ],
+  "edge_touch_frames": [],
+  "edge_touch": []
+}

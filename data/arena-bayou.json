@@ -1,0 +1,1 @@
+{"id":"bayou","name":"Thibodeaux Bayou","stage_canvas":[1536,864],"floor_y":700,"bounds":{"left":120,"right":1416},"camera":{"clamp_x":[698,838],"zoom":[1.10,1.18]},"parallax":[{"plate":"sky","factor":0.08},{"plate":"far_bg","factor":0.26},{"plate":"mid_bg","factor":0.55},{"plate":"near_bg","factor":1.00}],"render_order":["sky","far_bg","mid_bg","near_bg"],"repeat":"clamp"}

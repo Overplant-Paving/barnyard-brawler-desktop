@@ -1,0 +1,156 @@
+{
+  "target": "asset",
+  "mode": "dust",
+  "prompt": "",
+  "role": "",
+  "input": "games/barnyard-brawler-desktop/assets/fx/combat/dust/raw-sheet-clean.png",
+  "threshold": 0,
+  "edge_threshold": 0,
+  "duration": 200,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 512,
+  "fit_scale": 0.85,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "feet",
+  "shared_scale": true,
+  "component_mode": "all",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "dust-1",
+    "dust-2",
+    "dust-3",
+    "dust-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "component_mode": "all",
+      "component_count": 25,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        175,
+        353,
+        440,
+        524
+      ],
+      "edge_touch": false,
+      "output_size": [
+        219,
+        141
+      ],
+      "paste_position": [
+        146,
+        333
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "component_mode": "all",
+      "component_count": 31,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        72,
+        252,
+        515,
+        528
+      ],
+      "edge_touch": false,
+      "output_size": [
+        367,
+        228
+      ],
+      "paste_position": [
+        72,
+        246
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        627,
+        627,
+        1254
+      ],
+      "component_mode": "all",
+      "component_count": 36,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        77,
+        204,
+        602,
+        438
+      ],
+      "edge_touch": false,
+      "output_size": [
+        435,
+        193
+      ],
+      "paste_position": [
+        38,
+        281
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        627,
+        1254,
+        1254
+      ],
+      "component_mode": "all",
+      "component_count": 59,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        106,
+        290,
+        536,
+        438
+      ],
+      "edge_touch": false,
+      "output_size": [
+        356,
+        122
+      ],
+      "paste_position": [
+        78,
+        352
+      ]
+    }
+  ],
+  "edge_touch_frames": [],
+  "edge_touch": []
+}

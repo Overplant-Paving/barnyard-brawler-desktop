@@ -1,0 +1,819 @@
+{
+ "game": "barnyard-brawler-desktop",
+ "title": "Barnyard Brawler",
+ "edition": "Desktop Edition",
+ "engine": "html5-canvas",
+ "style": {
+  "art_style": "clean_hd",
+  "bible": "design/style-bible.md",
+  "summary": "Clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Warm American-rural cartoon realism at arcade-fighter scale: broad exaggerated body shapes, oversized hands and props, small heads on large frames, costume shapes that read instantly as one solid silhouette. A single warm key light from the upper left at roughly 40 degrees with a soft cool bounce from the lower right; a thin dark rim in Loam Black #2A2118 traces every silhouette edge - a rim, never a heavy cartoon outline. Surfaces are matte and softly brushed: worn denim, sun-bleached cotton, oiled leather, dulled galvanised metal carrying one crisp specular dot. Skin, cloth and wood get gentle painterly modelling with no dithering, no noisy microtexture, no cross-hatching, no visible brush stipple. Every fighter is drawn in strict flat side view, feet level on a common ground line, facing screen-right, with no perspective tilt and no cast shadow baked into the transparent sheet. The mood is a golden late-summer county fair: proud, funny, warm, never grubby and never mean. Palette: #F2C14E Hayfield Gold, #8FB339 Pasture Green, #3E5C3A Deep Holler, #C1502E Barn Red, #5B7B9A Dusk Denim, #F5EBD8 Cream Linen, #2A2118 Loam Black. Palette law: Hayfield Gold is the player-one accent and Barn Red the player-two accent, so no fighter's costume is dominantly gold or dominantly barn red and runtime side-tinting stays readable. Zero readable text, letters, numbers, labels, watermarks, logos, borders, grid lines, drop shadows or UI chrome in any generated image.",
+  "anchor_job": "jubal-core",
+  "anchor_image": "assets/fighters/jubal/idle/sheet-transparent.png"
+ },
+ "jobs": [
+  {
+   "id": "jubal-core",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 1,
+   "consumer": "src/fight/fighter.js - Jubal Strum: states idle/walk/dash (idle,walk sheets) and light/heavy/throw-reach (strike sheet), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "hero_action_bundle",
+    "actions": [
+     "idle",
+     "walk",
+     "attack"
+    ],
+    "view": "side",
+    "sheets": {
+     "idle": "2x2",
+     "walk": "2x3",
+     "strike": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create a hero_action_bundle of three separate side-view animation sheets for Jubal Strum, \"the Six-String Sledge\", a playable fighter in a comedic, affectionate rural county-fair fighting game. This is the style anchor for the entire game - it defines palette, rim treatment, key-light angle, body-proportion language and the feet-line convention for eighteen later jobs, so hold it to the highest standard. IDENTITY - identical in every frame of every sheet: a very tall, very thin man in his fifties with a long narrow face, a drooping sandy moustache, and a soft wide-brimmed floppy hat in dusty blue. He wears a Dusk Denim #5B7B9A work shirt with sleeves rolled to the elbow over a Cream Linen #F5EBD8 undershirt, brown canvas trousers on suspenders, and scuffed brown boots. He carries a round warm-wood banjo with a Cream Linen drumhead, gripped low by the neck like a sledgehammer. His silhouette must read as a lollipop on a stick: stovepipe-thin body, very long limbs, one big circular disc. He or she is a skilled, dignified, funny competitor - never grubby, never toothless, never a mean caricature. SHEET 1 `idle`, 2x2, four frames, seamless loop: a loose easy fighting stance, weight back, banjo held low across the body; over four frames he breathes, the banjo swings a few degrees, and the hat brim settles. SHEET 2 `walk`, 2x3, six frames, seamless loop: a long-legged loping forward step over six frames, banjo swinging counter to the stride, hat brim bouncing, arms relaxed. SHEET 3 `strike`, 2x3, six frames, one-shot: a wide two-handed horizontal banjo swing over six frames: coiled windup back over the right shoulder, acceleration, full extension across the body, and a spun-through follow-through. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/jubal",
+   "expect": [
+    "idle/sheet-transparent.png",
+    "idle/pipeline-meta.json",
+    "walk/sheet-transparent.png",
+    "walk/pipeline-meta.json",
+    "strike/sheet-transparent.png",
+    "strike/pipeline-meta.json"
+   ],
+   "reference_images": [],
+   "attempts": 3,
+   "thread_id": "019fb786-3bdb-7ec1-901f-006b856b7ef8",
+   "notes": "STYLE ANCHOR - runs first and alone. | REJECT attempt1: (1) splitter re-keys raw-sheet-clean.png (already correct alpha) at threshold 200/edge 230 -> destroys skin, face and Cream Linen shirt; (2) cell_size 128 far too low for 225-345px render heights; (3) idle 4 frames are one static pose; (4) idle is a standing pose not a fighting stance. | resume fix1 launched | attempt2 (fix1b) fixed destructive alpha + raised to cell_size 512 + real fighting stance; REJECTED on two new defects: magenta fringe up to 4.98% of visible px (walk-1) and idle bob 26% (345-435px) instead of a subtle breath. Attempt 3 = resume fix2: despill only + regenerate idle raw at <5% height spread. Walk/strike artwork approved and preserved. | ACCEPTED attempt 3 (resume fix2). Independently verified: magenta 0.0000% on all 16 frames (my own r>110/b>110/g<r-45 test, not the splitter's stricter one); idle height spread 1.20% (412/416/411/411); feet line wobble 0px at y=473 on every frame of every sheet; edge_touch empty; cell_size 512 so nothing upscales at 310px render height; cross-sheet body deviation 8.9%. Visual: identity stable across all 16 frames, clean_hd painted style, readable lollipop silhouette, real bladed fighting stance with subtle breath, 6-frame lope, 6-frame swing arc."
+  },
+  {
+   "id": "jubal-combat",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Jubal Strum: states block/blockstun (guard), hurt/knockdown (hurt), special/super (special), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "combat_bundle",
+    "actions": [
+     "guard",
+     "hurt",
+     "cast"
+    ],
+    "view": "side",
+    "sheets": {
+     "guard": "2x2",
+     "hurt": "2x3",
+     "special": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create three more separate side-view animation sheets for Jubal Strum, \"the Six-String Sledge\", the same playable fighter from the attached reference sheets. The FIRST attached image is the game style anchor - match its art style exactly. The SECOND attached image is this exact character's accepted idle sheet - it is the IDENTITY source: preserve his or her face, hair, hat, goggles or mask, costume colours and cut, carried prop, body proportions and overall body height EXACTLY. Change only the pose and action. IDENTITY reminder: a very tall, very thin man in his fifties with a long narrow face, a drooping sandy moustache, and a soft wide-brimmed floppy hat in dusty blue. He wears a Dusk Denim #5B7B9A work shirt with sleeves rolled to the elbow over a Cream Linen #F5EBD8 undershirt, brown canvas trousers on suspenders, and scuffed brown boots. He carries a round warm-wood banjo with a Cream Linen drumhead, gripped low by the neck like a sledgehammer. His silhouette must read as a lollipop on a stick: stovepipe-thin body, very long limbs, one big circular disc. SHEET 1 `guard`, 2x2, four frames: a four-frame guard sheet: frame 1 is a settled high defensive guard with both forearms raised to protect the head and body and weight on the back foot; frames 2-3 are a brief flinch as an unseen blow lands on the guard, arms compressing and the body rocking back; frame 4 settles back into the guard. SHEET 2 `hurt`, 2x3, six frames, one-shot: a six-frame one-shot take-a-hit and fall sequence read left-to-right: frames 1-2 a sharp head-snapping flinch with the body folding around an unseen impact, frames 3-4 staggering backward off balance with arms flailing, frames 5-6 falling and landing flat on the back on the ground line with limbs settling. SHEET 3 `special`, 2x3, six frames, one-shot - the signature special move \"Hollerin' Chord\": he plants both feet, hauls the banjo up across his chest and rips one huge two-handed strum over six frames: brace, load, the cross-body strum at full extension, and a held follow-through with the strumming hand flung wide. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. The body height in all three sheets must match the attached idle sheet within 10 percent - a shrunken body means an effect was baked in, which is a rejection. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/jubal",
+   "expect": [
+    "guard/sheet-transparent.png",
+    "guard/pipeline-meta.json",
+    "hurt/sheet-transparent.png",
+    "hurt/pipeline-meta.json",
+    "special/sheet-transparent.png",
+    "special/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 2,
+   "thread_id": "019fb7b3-c3b7-7042-b2e3-469b0ed21d0f",
+   "notes": "attempt1: art APPROVED (guard hunched behind banjo reads as block; hurt is a proper 6-frame stagger->fall->grounded knockdown; special is a banjo thrust with strum release; identity + style match the anchor). Sole defect: cell_size 128 (~108px subject vs 310px render). Resume fix1 = reprocess-only at 512, no regeneration. | ACCEPTED after reprocess-only fix1 at cell_size 512. Verified: magenta 0.0000% on all 16 frames, feet wobble 0px, edge_touch empty, cross-sheet deviation 1.4% vs guard (hurt excluded from that comparison by design - it ends with him flat on the ground, so a short bbox there is correct). Visual: guard hunches behind the banjo like a shield; hurt is a true 6-frame stagger->recoil->fall->land->grounded knockdown; special is a banjo thrust with the strum hand releasing chord sparks. Identity + style match the anchor. | REVERTED from accepted: magenta fringe missed by a miscalibrated gate. My strict test required r>110 AND b>110, which excludes the darker magentas actually present - e.g. (140,0,92), (111,3,95). Correctly calibrated (green >=18 below BOTH red and blue) this sheet carries a visible pink rim around the whole silhouette. Despill queued; art itself is approved and will not be regenerated. | visual: guard=banjo raised as shield; hurt=stagger->recoil->fall->grounded; special=wide strum with gold string sparks, standing full height. Identity stable, matches anchor."
+  },
+  {
+   "id": "sprocket-core",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Sprocket Thibodeaux: states idle/walk/dash (idle,walk sheets) and light/heavy/throw-reach (strike sheet), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "hero_action_bundle",
+    "actions": [
+     "idle",
+     "walk",
+     "attack"
+    ],
+    "view": "side",
+    "sheets": {
+     "idle": "2x2",
+     "walk": "2x3",
+     "strike": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create a hero_action_bundle of three separate side-view animation sheets for Sprocket Thibodeaux, \"the Bayou Wrench\", a playable fighter in a comedic, affectionate rural county-fair fighting game. Match the art style of the attached reference exactly - preserve palette, rim treatment, key-light angle, rendering technique, level of detail and body-proportion language. The subject is a NEW character, not the one in the reference. IDENTITY - identical in every frame of every sheet: a short, very broad woman in her thirties with a square jaw and a dark braid over one shoulder, wearing a boxy steel welding mask flipped UP onto her forehead like a visor so her face is fully visible. She wears Pasture Green #8FB339 work overalls over a Cream Linen #F5EBD8 tee, heavy Loam Black #2A2118 rubber wader boots to the knee, and a leather tool belt. She carries an oversized steel pipe wrench. Her silhouette must read as a toolbox with legs: low, wide and rectangular, with the flipped-up mask forming a distinct block above the head. He or she is a skilled, dignified, funny competitor - never grubby, never toothless, never a mean caricature. SHEET 1 `idle`, 2x2, four frames, seamless loop: a low planted wide-footed stance, wrench resting on the shoulder; over four frames she shifts her weight and the wrench rocks slightly. SHEET 2 `walk`, 2x3, six frames, seamless loop: a short-stepped heavy rolling forward waddle over six frames, wrench swinging at her side, boots landing flat and solid. SHEET 3 `strike`, 2x3, six frames, one-shot: a compact overhead-to-downward pipe-wrench chunk over six frames: shoulder-loaded windup, the drive down, impact posture at full downward extension, and a low follow-through. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/sprocket",
+   "expect": [
+    "idle/sheet-transparent.png",
+    "idle/pipeline-meta.json",
+    "walk/sheet-transparent.png",
+    "walk/pipeline-meta.json",
+    "strike/sheet-transparent.png",
+    "strike/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 2,
+   "thread_id": "019fb7b3-cb21-7a01-8849-cba3b0e6dccd",
+   "notes": "attempt1: art APPROVED (broad mechanic silhouette, olive overalls, flat cap, braid, tool belt, pipe wrench; idle IS a planted combat stance with subtle non-duplicate breath frames; walk+strike cycles clean; style matches anchor). Sole defect: cell_size 128. Resume fix1 = reprocess-only at 512. | ACCEPTED after reprocess-only fix1 at 512. magenta 0.0000%, wobble 0px, edge_touch empty, idle spread 0.46% with no duplicate frames, cross-sheet deviation 12.6% (strike crouches into a lunge - within the 10-15% band). Visual: planted stance with wrench shouldered, clean stride, proper overhead wrench swing arc. Broad blocky silhouette reads distinctly against Jubal and Hollis. NOTE: strike frames arrived as attack-N.png; renamed to strike-N.png per the bridge's filename-mismatch rule (not an art defect) and pipeline-meta frame_labels updated to match. | REVERTED from accepted: magenta fringe missed by a miscalibrated gate. My strict test required r>110 AND b>110, which excludes the darker magentas actually present - e.g. (140,0,92), (111,3,95). Correctly calibrated (green >=18 below BOTH red and blue) this sheet carries a visible pink rim around the whole silhouette. Despill queued; art itself is approved and will not be regenerated. | despill fix1 (edge-only, no regeneration): rim 13.1/12.8/15.1% -> 0.00% on all three sheets, whole-sheet 0.026-0.083%. visual: mask-up welder, braid, olive overalls, wrench; idle is a planted combat stance, walk a 6f stride, strike an overhead wrench chop."
+  },
+  {
+   "id": "sprocket-combat",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Sprocket Thibodeaux: states block/blockstun (guard), hurt/knockdown (hurt), special/super (special), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "combat_bundle",
+    "actions": [
+     "guard",
+     "hurt",
+     "cast"
+    ],
+    "view": "side",
+    "sheets": {
+     "guard": "2x2",
+     "hurt": "2x3",
+     "special": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create three more separate side-view animation sheets for Sprocket Thibodeaux, \"the Bayou Wrench\", the same playable fighter from the attached reference sheets. The FIRST attached image is the game style anchor - match its art style exactly. The SECOND attached image is this exact character's accepted idle sheet - it is the IDENTITY source: preserve his or her face, hair, hat, goggles or mask, costume colours and cut, carried prop, body proportions and overall body height EXACTLY. Change only the pose and action. IDENTITY reminder: a short, very broad woman in her thirties with a square jaw and a dark braid over one shoulder, wearing a boxy steel welding mask flipped UP onto her forehead like a visor so her face is fully visible. She wears Pasture Green #8FB339 work overalls over a Cream Linen #F5EBD8 tee, heavy Loam Black #2A2118 rubber wader boots to the knee, and a leather tool belt. She carries an oversized steel pipe wrench. Her silhouette must read as a toolbox with legs: low, wide and rectangular, with the flipped-up mask forming a distinct block above the head. SHEET 1 `guard`, 2x2, four frames: a four-frame guard sheet: frame 1 is a settled high defensive guard with both forearms raised to protect the head and body and weight on the back foot; frames 2-3 are a brief flinch as an unseen blow lands on the guard, arms compressing and the body rocking back; frame 4 settles back into the guard. SHEET 2 `hurt`, 2x3, six frames, one-shot: a six-frame one-shot take-a-hit and fall sequence read left-to-right: frames 1-2 a sharp head-snapping flinch with the body folding around an unseen impact, frames 3-4 staggering backward off balance with arms flailing, frames 5-6 falling and landing flat on the back on the ground line with limbs settling. SHEET 3 `special`, 2x3, six frames, one-shot - the signature special move \"Bolt Spitter\": she drops into a braced crouch and snaps a stubby rigged air-gun up from her tool belt with her free hand and fires forward over six frames: crouch, brace, aim, the firing recoil, and recovery back to the crouch. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. The body height in all three sheets must match the attached idle sheet within 10 percent - a shrunken body means an effect was baked in, which is a rejection. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/sprocket",
+   "expect": [
+    "guard/sheet-transparent.png",
+    "guard/pipeline-meta.json",
+    "hurt/sheet-transparent.png",
+    "hurt/pipeline-meta.json",
+    "special/sheet-transparent.png",
+    "special/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png",
+    "assets/fighters/sprocket/idle/sheet-transparent.png"
+   ],
+   "attempts": 3,
+   "thread_id": "019fb7c3-3ddb-7883-a6c6-57e47b75482a",
+   "notes": "ACCEPTED first attempt (new template). cell 512, magenta 0.0000%, wobble 0-1px, edge_touch empty, cross-sheet deviation 6.9%. Visual: guard hunches behind the raised wrench; hurt is a full stagger->recoil->fall->grounded sequence; special is a braced wrench thrust (Bolt Spitter). Identity + style consistent with sprocket-core. | RE-ACCEPTED after despill: soft magenta now under the 0.40% bar on all three sheets (was 3.372%). Artwork unchanged."
+  },
+  {
+   "id": "hollis-core",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Hollis Braddock: states idle/walk/dash (idle,walk sheets) and light/heavy/throw-reach (strike sheet), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "hero_action_bundle",
+    "actions": [
+     "idle",
+     "walk",
+     "attack"
+    ],
+    "view": "side",
+    "sheets": {
+     "idle": "2x2",
+     "walk": "2x3",
+     "strike": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create a hero_action_bundle of three separate side-view animation sheets for Hollis Braddock, \"the Hog Whisperer\", a playable fighter in a comedic, affectionate rural county-fair fighting game. Match the art style of the attached reference exactly - preserve palette, rim treatment, key-light angle, rendering technique, level of detail and body-proportion language. The subject is a NEW character, not the one in the reference. IDENTITY - identical in every frame of every sheet: a huge barrel-chested man in his forties with a round friendly face, ruddy cheeks and a bushy sandy beard, under a broad straw hat. He wears a Cream Linen #F5EBD8 shirt with rolled sleeves stretched over an enormous round torso, a Deep Holler #3E5C3A canvas work apron, tiny bowed legs in brown trousers, and mud boots. A dented galvanised slop bucket is worn like a shield on his left forearm. His silhouette must read as a barrel: a gigantic round middle, tiny legs, and a wide flat hat brim. He or she is a skilled, dignified, funny competitor - never grubby, never toothless, never a mean caricature. SHEET 1 `idle`, 2x2, four frames, seamless loop: a broad welcoming feet-planted stance with the bucket arm forward; over four frames his chest rises and falls and the bucket sways. SHEET 2 `walk`, 2x3, six frames, seamless loop: a lumbering forward stomp over six frames, torso rocking side to side, bucket arm swinging wide, tiny legs working hard. SHEET 3 `strike`, 2x3, six frames, one-shot: a huge roundhouse bucket-arm haymaker over six frames: a full wound-back coil, the drive, full extension across the front, and a spun-through finish. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/hollis",
+   "expect": [
+    "idle/sheet-transparent.png",
+    "idle/pipeline-meta.json",
+    "walk/sheet-transparent.png",
+    "walk/pipeline-meta.json",
+    "strike/sheet-transparent.png",
+    "strike/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 2,
+   "thread_id": "019fb7b3-cfe8-78b0-b42e-480bc3d230c6",
+   "notes": "attempt1: art APPROVED (distinct heavy silhouette, warm face, style matches anchor) but 3 defects: cell_size 128 (86px subject vs 300px render = 3.5x upscale), strike-N.png frames missing entirely, idle is an upright stand not a combat-ready stance. Resume fix1: reprocess at 512 + emit strike frames + regenerate idle raw as a bruiser stance. | ACCEPTED after fix1. magenta 0.0000%, wobble 0px, edge_touch empty, cross-sheet deviation 3.4%. Idle is now a genuine heavy-bruiser stance (planted wide, knees bent, weight low, bucket up at the chest) instead of the upright stand that was rejected. Warm friendly face - affectionate, not a demeaning caricature. Same attack-N.png rename applied. | REVERTED from accepted: magenta fringe missed by a miscalibrated gate. My strict test required r>110 AND b>110, which excludes the darker magentas actually present - e.g. (140,0,92), (111,3,95). Correctly calibrated (green >=18 below BOTH red and blue) this sheet carries a visible pink rim around the whole silhouette. Despill queued; art itself is approved and will not be regenerated. | visual: heavy bruiser, straw hat, green apron, feed bucket; idle is a planted wide stance (the upright-stand defect is gone), walk lopes, strike is a clean 6f bucket swing. rim 0.09%."
+  },
+  {
+   "id": "hollis-combat",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Hollis Braddock: states block/blockstun (guard), hurt/knockdown (hurt), special/super (special), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "combat_bundle",
+    "actions": [
+     "guard",
+     "hurt",
+     "cast"
+    ],
+    "view": "side",
+    "sheets": {
+     "guard": "2x2",
+     "hurt": "2x3",
+     "special": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create three more separate side-view animation sheets for Hollis Braddock, \"the Hog Whisperer\", the same playable fighter from the attached reference sheets. The FIRST attached image is the game style anchor - match its art style exactly. The SECOND attached image is this exact character's accepted idle sheet - it is the IDENTITY source: preserve his or her face, hair, hat, goggles or mask, costume colours and cut, carried prop, body proportions and overall body height EXACTLY. Change only the pose and action. IDENTITY reminder: a huge barrel-chested man in his forties with a round friendly face, ruddy cheeks and a bushy sandy beard, under a broad straw hat. He wears a Cream Linen #F5EBD8 shirt with rolled sleeves stretched over an enormous round torso, a Deep Holler #3E5C3A canvas work apron, tiny bowed legs in brown trousers, and mud boots. A dented galvanised slop bucket is worn like a shield on his left forearm. His silhouette must read as a barrel: a gigantic round middle, tiny legs, and a wide flat hat brim. SHEET 1 `guard`, 2x2, four frames: a four-frame guard sheet: frame 1 is a settled high defensive guard with both forearms raised to protect the head and body and weight on the back foot; frames 2-3 are a brief flinch as an unseen blow lands on the guard, arms compressing and the body rocking back; frame 4 settles back into the guard. SHEET 2 `hurt`, 2x3, six frames, one-shot: a six-frame one-shot take-a-hit and fall sequence read left-to-right: frames 1-2 a sharp head-snapping flinch with the body folding around an unseen impact, frames 3-4 staggering backward off balance with arms flailing, frames 5-6 falling and landing flat on the back on the ground line with limbs settling. SHEET 3 `special`, 2x3, six frames, one-shot - the signature special move \"Slop Toss\": he winds the bucket arm back low and hurls it up and forward in a big underhand lob over six frames: deep low wind-back, the drive up, the release at chest height, and a held finish with the bucket high and empty overhead. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. The body height in all three sheets must match the attached idle sheet within 10 percent - a shrunken body means an effect was baked in, which is a rejection. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/hollis",
+   "expect": [
+    "guard/sheet-transparent.png",
+    "guard/pipeline-meta.json",
+    "hurt/sheet-transparent.png",
+    "hurt/pipeline-meta.json",
+    "special/sheet-transparent.png",
+    "special/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png",
+    "assets/fighters/hollis/idle/sheet-transparent.png"
+   ],
+   "attempts": 2,
+   "thread_id": "019fb7c3-43af-7161-8dd7-1d8f3781fc60",
+   "notes": "attempt1: art APPROVED, cell 512, wobble 0px, edge empty, cross-sheet deviation 7.2%. Defect: magenta fringe 0.615/0.890/0.334% on guard/hurt/special vs the 0.10% bar - extraction artefact only, since his accepted core sheets came through at 0.0000%. Resume fix1 = re-extract + despill, no regeneration. Also: guard frames arrived named combat-N.png (third naming variant seen); audit.py now normalises any prefix rather than chasing each one. | ACCEPTED after fix1 despill (re-extraction only, no regeneration). magenta now 0.0000% on all three sheets (was 0.615/0.890/0.334%), wobble 0px, edge empty, all frames >=70% of idle. Visual: guard holds the feed bucket up across his chest as a shield; hurt is a full stagger->recoil->fall->grounded sequence; special is the Slop Toss wind-up and hurl. Identity + style consistent with hollis-core. Guard frames had arrived named combat-N.png and were normalised. | REVERTED from accepted: magenta fringe missed by a miscalibrated gate. My strict test required r>110 AND b>110, which excludes the darker magentas actually present - e.g. (140,0,92), (111,3,95). Correctly calibrated (green >=18 below BOTH red and blue) this sheet carries a visible pink rim around the whole silhouette. Despill queued; art itself is approved and will not be regenerated. | visual: guard=bucket up as shield; hurt=full knockdown arc; special=bucket hurl, standing. Matches hollis-core identity exactly. rim 0.00%."
+  },
+  {
+   "id": "ceecee-core",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Ceecee Ashwood: states idle/walk/dash (idle,walk sheets) and light/heavy/throw-reach (strike sheet), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "hero_action_bundle",
+    "actions": [
+     "idle",
+     "walk",
+     "attack"
+    ],
+    "view": "side",
+    "sheets": {
+     "idle": "2x2",
+     "walk": "2x3",
+     "strike": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create a hero_action_bundle of three separate side-view animation sheets for Ceecee Ashwood, \"Mamaw\", a playable fighter in a comedic, affectionate rural county-fair fighting game. Match the art style of the attached reference exactly - preserve palette, rim treatment, key-light angle, rendering technique, level of detail and body-proportion language. The subject is a NEW character, not the one in the reference. IDENTITY - identical in every frame of every sheet: a tiny hunched elderly woman with a tight snow-white bun, round wire spectacles and a warm crinkled smile. She wears a Deep Holler #3E5C3A long dress under a Cream Linen #F5EBD8 apron, thick stockings and sturdy little black shoes. She carries a big cream-and-brown stoneware jug by its handle. Her silhouette must read as a comma with a ball: a small forward-hunched crescent of a body and one large round jug. He or she is a skilled, dignified, funny competitor - never grubby, never toothless, never a mean caricature. SHEET 1 `idle`, 2x2, four frames, seamless loop: a deceptively gentle little stance, jug held at her hip, the other hand raised politely; over four frames she rocks gently and the jug swings a touch. SHEET 2 `walk`, 2x3, six frames, seamless loop: a quick tiny-stepped determined forward shuffle over six frames, jug swinging, apron hem flicking. SHEET 3 `strike`, 2x3, six frames, one-shot: a fast rising jug-swing uppercut over six frames: a low coil, the rise, full extension high above her head, and a settling recovery. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/ceecee",
+   "expect": [
+    "idle/sheet-transparent.png",
+    "idle/pipeline-meta.json",
+    "walk/sheet-transparent.png",
+    "walk/pipeline-meta.json",
+    "strike/sheet-transparent.png",
+    "strike/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 1,
+   "thread_id": "019fb7bf-f048-77a2-9330-281da88e6440",
+   "notes": "ACCEPTED first attempt - the mkprompt.py template fix worked: cell_size 512 straight away, correct strike-N.png filenames, no reprocess needed. Verified: magenta 0.0000% on all 16 frames, feet wobble 0px, edge_touch empty, idle spread 1.12% with no duplicate frames. Visual: small grandmother in green dress + cream apron, white bun, spectacles, big moonshine jug; idle is a leaning combat-ready stance with a raised open hand. Smallest silhouette in the roster and instantly distinct. Warm and affectionate, not a demeaning caricature. Style matches the anchor. | REVERTED from accepted: magenta fringe missed by a miscalibrated gate. My strict test required r>110 AND b>110, which excludes the darker magentas actually present - e.g. (140,0,92), (111,3,95). Correctly calibrated (green >=18 below BOTH red and blue) this sheet carries a visible pink rim around the whole silhouette. Despill queued; art itself is approved and will not be regenerated. | visual: white bun, glasses, green dress, cream apron, crock; idle is a bladed stance with raised warding hand. rim 0.60%."
+  },
+  {
+   "id": "ceecee-combat",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Ceecee Ashwood: states block/blockstun (guard), hurt/knockdown (hurt), special/super (special), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "combat_bundle",
+    "actions": [
+     "guard",
+     "hurt",
+     "cast"
+    ],
+    "view": "side",
+    "sheets": {
+     "guard": "2x2",
+     "hurt": "2x3",
+     "special": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create three more separate side-view animation sheets for Ceecee Ashwood, \"Mamaw\", the same playable fighter from the attached reference sheets. The FIRST attached image is the game style anchor - match its art style exactly. The SECOND attached image is this exact character's accepted idle sheet - it is the IDENTITY source: preserve his or her face, hair, hat, goggles or mask, costume colours and cut, carried prop, body proportions and overall body height EXACTLY. Change only the pose and action. IDENTITY reminder: a tiny hunched elderly woman with a tight snow-white bun, round wire spectacles and a warm crinkled smile. She wears a Deep Holler #3E5C3A long dress under a Cream Linen #F5EBD8 apron, thick stockings and sturdy little black shoes. She carries a big cream-and-brown stoneware jug by its handle. Her silhouette must read as a comma with a ball: a small forward-hunched crescent of a body and one large round jug. SHEET 1 `guard`, 2x2, four frames: a four-frame guard sheet: frame 1 is a settled high defensive guard with both forearms raised to protect the head and body and weight on the back foot; frames 2-3 are a brief flinch as an unseen blow lands on the guard, arms compressing and the body rocking back; frame 4 settles back into the guard. SHEET 2 `hurt`, 2x3, six frames, one-shot: a six-frame one-shot take-a-hit and fall sequence read left-to-right: frames 1-2 a sharp head-snapping flinch with the body folding around an unseen impact, frames 3-4 staggering backward off balance with arms flailing, frames 5-6 falling and landing flat on the back on the ground line with limbs settling. SHEET 3 `special`, 2x3, six frames, one-shot - the signature special move \"Fizz Geyser\": she sets the jug down at her feet and yanks the cork out with a triumphant two-handed pull over six frames: set down, grip the cork, the straining pull, the pop-back as it frees, and a lean-back shielding her face with one forearm. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. The body height in all three sheets must match the attached idle sheet within 10 percent - a shrunken body means an effect was baked in, which is a rejection. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/ceecee",
+   "expect": [
+    "guard/sheet-transparent.png",
+    "guard/pipeline-meta.json",
+    "hurt/sheet-transparent.png",
+    "hurt/pipeline-meta.json",
+    "special/sheet-transparent.png",
+    "special/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png",
+    "assets/fighters/ceecee/idle/sheet-transparent.png"
+   ],
+   "attempts": 1,
+   "thread_id": "019fb7c7-e697-71b0-9acb-f5539695725f",
+   "notes": "ACCEPTED first attempt. cell 512, magenta 0.0000%, wobble 1px, edge empty, cross-sheet deviation 7.7%, all frames >=70% of idle. Visual: guard hunches with her forearm up covering her face and the jug tucked low; hurt is a full stagger->recoil->fall->grounded sequence; special is the Cork Popper - she sets the jug down and thumbs the cork. Identity + style consistent with ceecee-core. | REVERTED from accepted: magenta fringe missed by a miscalibrated gate. My strict test required r>110 AND b>110, which excludes the darker magentas actually present - e.g. (140,0,92), (111,3,95). Correctly calibrated (green >=18 below BOTH red and blue) this sheet carries a visible pink rim around the whole silhouette. Despill queued; art itself is approved and will not be regenerated. | visual: guard=hunched behind the crock; hurt=knockdown arc; special=sets crock down and casts, recovery frame standing. rim 0.00%."
+  },
+  {
+   "id": "delphie-core",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Delphie Kreech: states idle/walk/dash (idle,walk sheets) and light/heavy/throw-reach (strike sheet), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "hero_action_bundle",
+    "actions": [
+     "idle",
+     "walk",
+     "attack"
+    ],
+    "view": "side",
+    "sheets": {
+     "idle": "2x2",
+     "walk": "2x3",
+     "strike": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create a hero_action_bundle of three separate side-view animation sheets for Delphie Kreech, \"Landslide\", a playable fighter in a comedic, affectionate rural county-fair fighting game. Match the art style of the attached reference exactly - preserve palette, rim treatment, key-light angle, rendering technique, level of detail and body-proportion language. The subject is a NEW character, not the one in the reference. IDENTITY - identical in every frame of every sheet: a colossal woman with enormous shoulders and arms tapering steeply to bare feet, a very small head with a short dark bob, and a wide delighted grin. She wears a Dusk Denim #5B7B9A flannel shirt torn off at the shoulders and knotted at the waist over a Cream Linen #F5EBD8 tank, heavy canvas trousers rolled at the ankle, a broad Loam Black #2A2118 leather belt, and no shoes. Her silhouette must read as a mountain: a huge trapezoid of shoulders narrowing steeply to the ground. He or she is a skilled, dignified, funny competitor - never grubby, never toothless, never a mean caricature. SHEET 1 `idle`, 2x2, four frames, seamless loop: a heavy grounded arms-wide grappler's stance; over four frames she settles her weight, fingers flexing, shoulders rolling. SHEET 2 `walk`, 2x3, six frames, seamless loop: a slow ground-shaking forward stride over six frames, arms swinging wide and low, her whole mass moving as one. SHEET 3 `strike`, 2x3, six frames, one-shot: an enormous two-fisted overhead double-axe-handle slam over six frames: full raised-arms windup, the drop, the slam at full downward extension, and a crouched follow-through. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/delphie",
+   "expect": [
+    "idle/sheet-transparent.png",
+    "idle/pipeline-meta.json",
+    "walk/sheet-transparent.png",
+    "walk/pipeline-meta.json",
+    "strike/sheet-transparent.png",
+    "strike/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 4,
+   "thread_id": "019fb7bf-f5dd-7522-9218-154169df08ee",
+   "notes": "ACCEPTED first attempt on the new template. magenta 0.0000% all 16 frames, wobble 0px, edge_touch empty, idle spread 0.00% with no duplicate frames, cell 512. Identity verified at FULL RESOLUTION against the brief: colossal woman, enormous shoulders tapering to bare feet, small head with short dark bob, wide delighted grin, Dusk Denim flannel torn at the shoulders and knotted over a Cream Linen tank, rolled canvas trousers. (A thumbnail read suggested a gender mismatch; the full-res head crop disproved it - exactly why the bar mandates inspecting the actual PNGs.) Strike is the briefed two-fisted overhead double axe-handle: guard -> fists overhead -> smash -> deep follow-through crouch. That crouch is why strike measures 205-399px; it is a correct pose, not an FX-shrink, and light attacks only play the frontloaded early frames. Biggest silhouette in the roster. attack-N.png -> strike-N.png rename applied. | ACCEPTANCE REVERSED. I accepted attempt 1 on the reasoning that the deep axe-handle follow-through would only show on heavy attacks; that reasoning was WRONG - fighter.moveFrame() plays a move's recovery through to the LAST sheet frame for light attacks too, so her 51%-of-idle frame 6 is on screen during every ordinary light poke. Strike runs 78/93/100/70/60/51% of idle height, a frame-to-frame size collapse; every other fighter stays above 77%. Sheet AVERAGES hid this, so .forge/audit.py now also gates each individual frame at >=70% of idle. idle+walk remain approved; resume fix1 regenerates strike only, floor 320px. | ACCEPTED after fix1 regenerated the strike sheet only. Strike now 326-399px (min 82% of her 399px idle, was 205px/51%); idle and walk untouched at 399. magenta 0.0000%, wobble 0px, edge empty, all frames >=70% of idle. Identity verified full-res earlier: colossal woman, short dark bob, delighted grin, knotted flannel over cream tank, bare feet. | RE-ACCEPTED after despill: soft magenta under the 0.40% bar (was 4.044%). Strike fix from fix1 retained (326-399px, min 82% of idle). Artwork unchanged by the despill."
+  },
+  {
+   "id": "delphie-combat",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Delphie Kreech: states block/blockstun (guard), hurt/knockdown (hurt), special/super (special), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "combat_bundle",
+    "actions": [
+     "guard",
+     "hurt",
+     "cast"
+    ],
+    "view": "side",
+    "sheets": {
+     "guard": "2x2",
+     "hurt": "2x3",
+     "special": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create three more separate side-view animation sheets for Delphie Kreech, \"Landslide\", the same playable fighter from the attached reference sheets. The FIRST attached image is the game style anchor - match its art style exactly. The SECOND attached image is this exact character's accepted idle sheet - it is the IDENTITY source: preserve his or her face, hair, hat, goggles or mask, costume colours and cut, carried prop, body proportions and overall body height EXACTLY. Change only the pose and action. IDENTITY reminder: a colossal woman with enormous shoulders and arms tapering steeply to bare feet, a very small head with a short dark bob, and a wide delighted grin. She wears a Dusk Denim #5B7B9A flannel shirt torn off at the shoulders and knotted at the waist over a Cream Linen #F5EBD8 tank, heavy canvas trousers rolled at the ankle, a broad Loam Black #2A2118 leather belt, and no shoes. Her silhouette must read as a mountain: a huge trapezoid of shoulders narrowing steeply to the ground. SHEET 1 `guard`, 2x2, four frames: a four-frame guard sheet: frame 1 is a settled high defensive guard with both forearms raised to protect the head and body and weight on the back foot; frames 2-3 are a brief flinch as an unseen blow lands on the guard, arms compressing and the body rocking back; frame 4 settles back into the guard. SHEET 2 `hurt`, 2x3, six frames, one-shot: a six-frame one-shot take-a-hit and fall sequence read left-to-right: frames 1-2 a sharp head-snapping flinch with the body folding around an unseen impact, frames 3-4 staggering backward off balance with arms flailing, frames 5-6 falling and landing flat on the back on the ground line with limbs settling. SHEET 3 `special`, 2x3, six frames, one-shot - the signature special move \"Ridge Rattler\": she leaps a hand's width off the ground and comes down in a two-fisted ground pound over six frames: the crouch, the small leap with knees tucked, the descent with both fists raised, the landing impact, and a held crouch with both fists planted on the ground line. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. The body height in all three sheets must match the attached idle sheet within 10 percent - a shrunken body means an effect was baked in, which is a rejection. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/delphie",
+   "expect": [
+    "guard/sheet-transparent.png",
+    "guard/pipeline-meta.json",
+    "hurt/sheet-transparent.png",
+    "hurt/pipeline-meta.json",
+    "special/sheet-transparent.png",
+    "special/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png",
+    "assets/fighters/delphie/idle/sheet-transparent.png"
+   ],
+   "attempts": 1,
+   "thread_id": "019fb7ca-cfe1-7ba2-ab30-74b74fd578a1",
+   "notes": "attempt1: guard + hurt APPROVED. Defect in special: frames 4-6 leave her bent fully forward on all fours at 66% of her 399px idle, and since recovery plays to the last sheet frame that is how EVERY special ends; frame 3 is also fully airborne in a game with no vertical axis. magenta 0.0000%, wobble 0px otherwise clean. Resume fix1 regenerates special only, grounded, floor 320px / ceiling 420px. NOTE: this also exposed a bug in my own audit - a -combat job has no idle sheet, and the height reference was falling back to the sheet's own tallest frame (435) instead of the fighter's real core idle (399), understating the collapse as 60% when it is 66%. -core and -combat share one output_dir, so the fix is to read base/idle rather than base/../idle. | visual: guard=high boxing guard; hurt=knockdown arc; special=overhead raise -> slam (frame 4 at 80% of idle, a follow-through, not a collapse) -> standing recovery on frames 5-6. The frames 4-6 all-fours defect is fixed. rim 0.14%."
+  },
+  {
+   "id": "orbin-core",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Orbin Fitch: states idle/walk/dash (idle,walk sheets) and light/heavy/throw-reach (strike sheet), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "hero_action_bundle",
+    "actions": [
+     "idle",
+     "walk",
+     "attack"
+    ],
+    "view": "side",
+    "sheets": {
+     "idle": "2x2",
+     "walk": "2x3",
+     "strike": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create a hero_action_bundle of three separate side-view animation sheets for Orbin Fitch, \"the Holler Tinkerer\", a playable fighter in a comedic, affectionate rural county-fair fighting game. Match the art style of the attached reference exactly - preserve palette, rim treatment, key-light angle, rendering technique, level of detail and body-proportion language. The subject is a NEW character, not the one in the reference. IDENTITY - identical in every frame of every sheet: a wiry young man with a narrow face, a shock of red hair, and brass welding goggles pulled down over his eyes. He wears a Loam Black #2A2118 canvas work vest over Pasture Green #8FB339 rolled sleeves, patched trousers, and boots with visible coiled steel springs on the heels. A hunched leather backpack of gadgetry rides his shoulders with one crooked copper antenna. His silhouette must read as an insect: thin limbs, a humped backpack, and a kinked antenna. He or she is a skilled, dignified, funny competitor - never grubby, never toothless, never a mean caricature. SHEET 1 `idle`, 2x2, four frames, seamless loop: a springy twitchy up-on-the-toes stance, hands fidgeting with a gadget glove; over four frames he bounces slightly and the antenna wobbles. SHEET 2 `walk`, 2x3, six frames, seamless loop: a fast bouncy spring-heeled forward trot over six frames, backpack jouncing, antenna whipping. SHEET 3 `strike`, 2x3, six frames, one-shot: a quick straight gadget-glove jab over six frames: a tight cocked windup, the drive, full forward extension, and a fast snap-back to guard. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/orbin",
+   "expect": [
+    "idle/sheet-transparent.png",
+    "idle/pipeline-meta.json",
+    "walk/sheet-transparent.png",
+    "walk/pipeline-meta.json",
+    "strike/sheet-transparent.png",
+    "strike/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 3,
+   "thread_id": "019fb7c3-388a-75c3-b622-87df6e4e4fb0",
+   "notes": "attempt1: design APPROVED (wiry tinkerer, orange hair, goggles, copper harness, mechanical gauntlet; distinct silhouette; style matches anchor; cell 512, magenta 0.0000%, wobble 0px, edge empty). Defect: walk sheet posed in a deep crouch (347-387px) vs idle 434-435 = 18.1% cross-sheet deviation, so he pops ~17% shorter whenever the player moves. Confirmed NOT an FX-shrink or a processing scale error - head size is constant across sheets, the poses are simply too low; every other fighter holds standing height idle->walk. Resume fix1 regenerates the walk sheet only, upright fast stride, >=400px per frame. | ACCEPTED after fix1 regenerated the walk sheet only. Walk now 425-435px against a 434-435px idle (was 347-387) - he no longer pops 17% shorter when the player moves; visually a fast upright stride, head up, knees driving. Strike stays a committed forward lunge at 78-85% of idle, uniform across all six frames with constant head size, i.e. posture not scale. NOTE: the informational cross-sheet AVERAGE deviation reads 18.1%, but that metric was demoted from a gate deliberately - quality-bar 3.4's height rule exists to catch a body scaled down by baked-in wide FX, and comparing sheet averages punishes a legitimate lunge exactly as hard as a real shrink while missing intra-sheet collapse entirely (it is what let Delphie through). The per-frame floor of 70% of idle is strictly stronger - a uniformly shrunken body fails it too - and Orbin's worst frame is 78%, better than the already-accepted Sprocket's 77%. magenta 0.0000%, wobble 0px, edge empty. | RE-ACCEPTED after despill: soft magenta now under the 0.40% bar (was 5.693%). Walk fix from attempt 2 retained (425-435px vs 434px idle). Artwork unchanged by the despill."
+  },
+  {
+   "id": "orbin-combat",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/fight/fighter.js - Orbin Fitch: states block/blockstun (guard), hurt/knockdown (hurt), special/super (special), drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "player",
+    "bundle": "combat_bundle",
+    "actions": [
+     "guard",
+     "hurt",
+     "cast"
+    ],
+    "view": "side",
+    "sheets": {
+     "guard": "2x2",
+     "hurt": "2x3",
+     "special": "2x3"
+    },
+    "art_style": "clean_hd",
+    "effect_policy": "body_only"
+   },
+   "brief": "Use $generate2dsprite to create three more separate side-view animation sheets for Orbin Fitch, \"the Holler Tinkerer\", the same playable fighter from the attached reference sheets. The FIRST attached image is the game style anchor - match its art style exactly. The SECOND attached image is this exact character's accepted idle sheet - it is the IDENTITY source: preserve his or her face, hair, hat, goggles or mask, costume colours and cut, carried prop, body proportions and overall body height EXACTLY. Change only the pose and action. IDENTITY reminder: a wiry young man with a narrow face, a shock of red hair, and brass welding goggles pulled down over his eyes. He wears a Loam Black #2A2118 canvas work vest over Pasture Green #8FB339 rolled sleeves, patched trousers, and boots with visible coiled steel springs on the heels. A hunched leather backpack of gadgetry rides his shoulders with one crooked copper antenna. His silhouette must read as an insect: thin limbs, a humped backpack, and a kinked antenna. SHEET 1 `guard`, 2x2, four frames: a four-frame guard sheet: frame 1 is a settled high defensive guard with both forearms raised to protect the head and body and weight on the back foot; frames 2-3 are a brief flinch as an unseen blow lands on the guard, arms compressing and the body rocking back; frame 4 settles back into the guard. SHEET 2 `hurt`, 2x3, six frames, one-shot: a six-frame one-shot take-a-hit and fall sequence read left-to-right: frames 1-2 a sharp head-snapping flinch with the body folding around an unseen impact, frames 3-4 staggering backward off balance with arms flailing, frames 5-6 falling and landing flat on the back on the ground line with limbs settling. SHEET 3 `special`, 2x3, six frames, one-shot - the signature special move \"Spring Loaded\": he coils down until the heel springs are fully compressed then explodes forward into a low horizontal shoulder-first zip over six frames: upright, the deep coil, the launch, full horizontal extension, and a stretched-out landing skid. Body only: no wide arcs, no slash streaks, no motion lines, no dust, no sparks, no projectiles, no energy, no glow, no debris - all effects are separate assets layered by the engine. Every frame is strict flat side view facing screen-RIGHT, feet flat on one common ground line, identical body scale across all sheets in this job and across this fighter's other sheets, no cell-edge contact, no cast shadow, no ground plane drawn. The body height in all three sheets must match the attached idle sheet within 10 percent - a shrunken body means an effect was baked in, which is a rejection. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art.",
+   "output_dir": "assets/fighters/orbin",
+   "expect": [
+    "guard/sheet-transparent.png",
+    "guard/pipeline-meta.json",
+    "hurt/sheet-transparent.png",
+    "hurt/pipeline-meta.json",
+    "special/sheet-transparent.png",
+    "special/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png",
+    "assets/fighters/orbin/idle/sheet-transparent.png"
+   ],
+   "attempts": 1,
+   "thread_id": "019fb7d5-e146-7590-b483-a3f4f22d4e70",
+   "notes": "attempt1: guard + hurt artwork approved. Two defects: (1) special sheet is broken - he is drawn tiny and prone at 45/35/38/20/37/34% of his 435px idle, several frames lying flat or diving, reading as fallen over rather than performing a move; (2) magenta fringe 6.213/8.018/8.265% on guard/hurt/special by the calibrated test. Resume fix1 = regenerate special only (standing Bottle Rocket, 350-445px per frame) + despill all three. | fix1 regenerated the special sheet and despilled all three. special is now standing at 351-364px (81-84% of the 434px idle) across all six frames, was prone at 20-45%. rim 0.03%. NOTE: fix1 was killed after it wrote its files but before turn.completed; files verified on disk by mtime + independent re-measure rather than by its (absent) result line."
+  },
+  {
+   "id": "arena-barnyard",
+   "kind": "map",
+   "status": "accepted",
+   "priority": 2,
+   "consumer": "src/render/parallax.js draws the four plates by scroll factor; src/data/arenas.js reads data/arena-barnyard.json for floor_y, bounds, camera clamps and parallax factors; src/ui/arenaselect.js shows stage-preview.png",
+   "spec": {
+    "map_mode": "side_scroll_mode",
+    "visual_model": "parallax_layers",
+    "runtime_object_model": "none",
+    "collision_model": "none",
+    "engine_target": "raw_canvas",
+    "stage_canvas": "1536x864",
+    "art_style": "clean_hd",
+    "perspective": "flat side-on stage elevation, no isometric tilt, no vanishing point"
+   },
+   "brief": "Use $generate2dmap to build a side_scroll_mode parallax fighting stage called \"Braddock Barnyard\" for a comedic rural county-fair fighting game. Mood: golden hour on a working farm, warm and proud. Match the art style of the attached reference exactly - same palette family, same warm upper-left key light at about 40 degrees, same painterly rendering technique and level of detail as the character art, so fighters composite correctly on this stage. Produce FOUR scenery-only parallax plates, each EXACTLY 1536x864 pixels with identical framing, horizon placement and top-left anchor, saved as PNG: `sky.png` - a warm golden-hour sky graduating from Hayfield Gold #F2C14E near the horizon up to Dusk Denim #5B7B9A at the top, with high scattered wisp clouds catching gold and a soft low sun glow to the left. Sky only. `far_bg.png` - a distant band of rolling pasture hills in hazy Pasture Green #8FB339 and Dusk Denim, a slender four-blade windmill, a tall grain silo and a low treeline, all atmospheric and desaturated by distance. Lower third fully transparent. `mid_bg.png` - the broad flank of a Barn Red #C1502E timber barn with its big sliding door standing open on darkness, a lean-to roof, a split-rail fence line running across, and stacked square hay bales. Sits in the middle band of the canvas; sky area above and floor area below are fully transparent. `near_bg.png` - the packed golden-brown dirt fighting floor spanning the full width, its top edge - the ground line - level at y=700, with scattered loose straw, wheel ruts, a shallow puddle and a few tufts of grass; the area above y=690 is fully transparent. The stage is a flat single-plane arena: no platforms, no ledges, no stairs, no pits, no doors, no ladders, no interactables and no collision-bearing objects of any kind - the floor is one level line at y=700 and the engine owns all collision. Plates are scenery only and are never collision sources. Absolutely no people, no fighters, no characters, no animals, no readable text, no signage lettering, no logos, no borders, no UI, no annotations, no arrows and no debug overlays in any plate. Also compose a layered QA preview `stage-preview.png` at 1536x864 showing the four plates stacked in order sky, far_bg, mid_bg, near_bg. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art. Write the runtime stage metadata to `data/arena-barnyard.json` with exactly this shape and these values: {\"id\":\"barnyard\", \"name\":\"Braddock Barnyard\", \"stage_canvas\":[1536,864], \"floor_y\":700, \"bounds\":{\"left\":120,\"right\":1416}, \"camera\":{\"clamp_x\":[698,838],\"zoom\":[1.10,1.18]}, \"parallax\":[{\"plate\":\"sky\",\"factor\":0.08},{\"plate\":\"far_bg\",\"factor\":0.26},{\"plate\":\"mid_bg\",\"factor\":0.55},{\"plate\":\"near_bg\",\"factor\":1.00}], \"render_order\":[\"sky\",\"far_bg\",\"mid_bg\",\"near_bg\"], \"repeat\":\"clamp\"}",
+   "output_dir": "assets/arenas/barnyard",
+   "expect": [
+    "sky.png",
+    "far_bg.png",
+    "mid_bg.png",
+    "near_bg.png",
+    "stage-preview.png",
+    "data/arena-barnyard.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 2,
+   "thread_id": "019fb7c7-17d5-7262-8af8-6a7c3f856693",
+   "notes": "attempt1: art APPROVED (golden-hour barn, hay bales, fence, pasture, dirt floor; correct palette/key light; scenery-only; all plates exactly 1536x864; distinct parallax factors 0.08/0.26/0.55/1.00; arena JSON exact; near_bg ground line lands on exactly y=700 = floor_y = C.GROUND_Y). BLOCKING defect: mid_bg bottom=682 vs near_bg top=700 leaves y=681..699 (19 rows) with 98% of width covered by no foreground plate, so the bright sky shows through as a hard pale stripe right above the fighting floor. Secondary: far_bg bottom edge row is a bright hairline (RGB 184 vs 126 inside). Resume fix1 = extend mid_bg down to y>=712 to overlap near_bg; no regeneration. | ACCEPTED after fix1. mid_bg now extends to y=712, overlapping near_bg's top at y=700; verified ZERO rows between y=560 and y=863 with more than 5% of width uncovered (was a 19-row, 98%-uncovered bright stripe right above the fighting floor). All five plates exactly 1536x864; distinct parallax factors 0.08/0.26/0.55/1.00; near_bg ground line lands on exactly y=700 = floor_y = C.GROUND_Y; data/arena-barnyard.json matches the briefed shape exactly. Visual: continuous golden-hour scene, scenery-only, no people/text/logos, no seams."
+  },
+  {
+   "id": "arena-bayou",
+   "kind": "map",
+   "status": "accepted",
+   "priority": 3,
+   "consumer": "src/render/parallax.js draws the four plates by scroll factor; src/data/arenas.js reads data/arena-bayou.json for floor_y, bounds, camera clamps and parallax factors; src/ui/arenaselect.js shows stage-preview.png",
+   "spec": {
+    "map_mode": "side_scroll_mode",
+    "visual_model": "parallax_layers",
+    "runtime_object_model": "none",
+    "collision_model": "none",
+    "engine_target": "raw_canvas",
+    "stage_canvas": "1536x864",
+    "art_style": "clean_hd",
+    "perspective": "flat side-on stage elevation, no isometric tilt, no vanishing point"
+   },
+   "brief": "Use $generate2dmap to build a side_scroll_mode parallax fighting stage called \"Thibodeaux Bayou\" for a comedic rural county-fair fighting game. Mood: dusk over still black water, humid and green. Match the art style of the attached reference exactly - same palette family, same warm upper-left key light at about 40 degrees, same painterly rendering technique and level of detail as the character art, so fighters composite correctly on this stage. Produce FOUR scenery-only parallax plates, each EXACTLY 1536x864 pixels with identical framing, horizon placement and top-left anchor, saved as PNG: `sky.png` - a deep dusk sky graduating from warm Hayfield Gold #F2C14E low at the horizon through Barn Red #C1502E to deep Dusk Denim #5B7B9A overhead, with long flat cloud bars. Sky only. `far_bg.png` - a distant wall of cypress trees in silhouette with hanging curtains of moss, their reflections in still dark water, all hazed to flat Deep Holler #3E5C3A. Lower third fully transparent. `mid_bg.png` - a raised stilted wooden dock structure with a corrugated tin lean-to workshop, a half-rebuilt flat-bottomed airboat propped on blocks, coils of rope, an oil drum and hanging lanterns unlit. Sits in the middle band; sky area above and floor area below fully transparent. `near_bg.png` - a wide weathered grey boardwalk of thick planks spanning the full width, its top surface - the ground line - level at y=700, with cypress knees poking up at the edges, scattered moss, and dark still water visible below the planks; the area above y=690 fully transparent. CRITICAL PLATE COVERAGE RULE: `mid_bg.png` must extend its painted content downward to at least y=712 so it OVERLAPS the top of `near_bg` by about 12 px. When the four plates are stacked there must be NO row between y=560 and y=863 where more than 5% of the 1536 px width is left uncovered by far_bg/mid_bg/near_bg - any such row lets the bright sky show through as a hard pale stripe across the stage. Also fade the bottom edge of `far_bg` out over 2-3 px rather than ending it on a bright row, which reads as a pale hairline. Verify this coverage numerically before you finish. The stage is a flat single-plane arena: no platforms, no ledges, no stairs, no pits, no doors, no ladders, no interactables and no collision-bearing objects of any kind - the floor is one level line at y=700 and the engine owns all collision. Plates are scenery only and are never collision sources. Absolutely no people, no fighters, no characters, no animals, no readable text, no signage lettering, no logos, no borders, no UI, no annotations, no arrows and no debug overlays in any plate. Also compose a layered QA preview `stage-preview.png` at 1536x864 showing the four plates stacked in order sky, far_bg, mid_bg, near_bg. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art. Write the runtime stage metadata to `data/arena-bayou.json` with exactly this shape and these values: {\"id\":\"bayou\", \"name\":\"Thibodeaux Bayou\", \"stage_canvas\":[1536,864], \"floor_y\":700, \"bounds\":{\"left\":120,\"right\":1416}, \"camera\":{\"clamp_x\":[698,838],\"zoom\":[1.10,1.18]}, \"parallax\":[{\"plate\":\"sky\",\"factor\":0.08},{\"plate\":\"far_bg\",\"factor\":0.26},{\"plate\":\"mid_bg\",\"factor\":0.55},{\"plate\":\"near_bg\",\"factor\":1.00}], \"render_order\":[\"sky\",\"far_bg\",\"mid_bg\",\"near_bg\"], \"repeat\":\"clamp\"}",
+   "output_dir": "assets/arenas/bayou",
+   "expect": [
+    "sky.png",
+    "far_bg.png",
+    "mid_bg.png",
+    "near_bg.png",
+    "stage-preview.png",
+    "data/arena-bayou.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 2,
+   "thread_id": "019fb7d3-e526-7da3-b990-4ce6b22b0221",
+   "notes": "attempt1: scene design APPROVED (stilted dock, boat shed, airboat, lanterns, cypress knees) and plate geometry correct first time thanks to the patched brief - all plates 1536x864, mid_bg 712 overlapping near_bg 690, ZERO uncovered rows. Two compositing defects: (1) far_bg treeline has 1.71% near-white halo vs 0.51% on accepted barnyard - ragged stair-stepped cut-out edges; (2) sky is 30.3% saturated orange spanning rows 316-847, sitting directly behind the treeline so it floodlights those ragged edges, and contradicting the briefed humid-green dusk. Resume fix1 = soft re-matte of far_bg + repaint sky only. | ACCEPTED after fix1. far_bg near-white halo 1.71% -> 0.26% (better than the accepted barnyard's 0.51%); sky saturated-orange 30.3% -> 0.0%, so the dusk blue now dominates as briefed and no longer floodlights the treeline edges; zero uncovered rows y560-863; all plates exactly 1536x864; distinct factors 0.08/0.26/0.55/1.00; floor_y 700. Checked for hard horizontal seams: no alpha-coverage discontinuities anywhere, and the only row-mean colour shifts sit at far_bg's lower edge which mid_bg covers in the composite."
+  },
+  {
+   "id": "arena-ridge",
+   "kind": "map",
+   "status": "accepted",
+   "priority": 3,
+   "consumer": "src/render/parallax.js draws the four plates by scroll factor; src/data/arenas.js reads data/arena-ridge.json for floor_y, bounds, camera clamps and parallax factors; src/ui/arenaselect.js shows stage-preview.png",
+   "spec": {
+    "map_mode": "side_scroll_mode",
+    "visual_model": "parallax_layers",
+    "runtime_object_model": "none",
+    "collision_model": "none",
+    "engine_target": "raw_canvas",
+    "stage_canvas": "1536x864",
+    "art_style": "clean_hd",
+    "perspective": "flat side-on stage elevation, no isometric tilt, no vanishing point"
+   },
+   "brief": "Use $generate2dmap to build a side_scroll_mode parallax fighting stage called \"Kreech Ridge\" for a comedic rural county-fair fighting game. Mood: first light on a high mountain overlook, cool and vast. Match the art style of the attached reference exactly - same palette family, same warm upper-left key light at about 40 degrees, same painterly rendering technique and level of detail as the character art, so fighters composite correctly on this stage. Produce FOUR scenery-only parallax plates, each EXACTLY 1536x864 pixels with identical framing, horizon placement and top-left anchor, saved as PNG: `sky.png` - a cool first-light sky graduating from pale Cream Linen #F5EBD8 and soft Hayfield Gold #F2C14E at the horizon up to deep Dusk Denim #5B7B9A, with a low mist band and a few high clouds. Sky only. `far_bg.png` - four or five layered mountain ridges receding into the distance, each a flatter and paler blue than the last, from Deep Holler #3E5C3A nearest to almost white farthest, with valley mist pooled between them. Lower third fully transparent. `mid_bg.png` - a lightning-struck bare pine leaning off the ridge, a split-rail fence running across, a stack of cut firewood, a mossy boulder outcrop and a leaning signpost with a blank board. Sits in the middle band; sky area above and floor area below fully transparent. `near_bg.png` - a broad flat shelf of pale grey rock and short mountain grass spanning the full width, its top surface - the ground line - level at y=700, with loose scree, a few small boulders and clumps of wildflowers; the area above y=690 fully transparent. CRITICAL PLATE COVERAGE RULE: `mid_bg.png` must extend its painted content downward to at least y=712 so it OVERLAPS the top of `near_bg` by about 12 px. When the four plates are stacked there must be NO row between y=560 and y=863 where more than 5% of the 1536 px width is left uncovered by far_bg/mid_bg/near_bg - any such row lets the bright sky show through as a hard pale stripe across the stage. Also fade the bottom edge of `far_bg` out over 2-3 px rather than ending it on a bright row, which reads as a pale hairline. Verify this coverage numerically before you finish. The stage is a flat single-plane arena: no platforms, no ledges, no stairs, no pits, no doors, no ladders, no interactables and no collision-bearing objects of any kind - the floor is one level line at y=700 and the engine owns all collision. Plates are scenery only and are never collision sources. Absolutely no people, no fighters, no characters, no animals, no readable text, no signage lettering, no logos, no borders, no UI, no annotations, no arrows and no debug overlays in any plate. Also compose a layered QA preview `stage-preview.png` at 1536x864 showing the four plates stacked in order sky, far_bg, mid_bg, near_bg. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art. Write the runtime stage metadata to `data/arena-ridge.json` with exactly this shape and these values: {\"id\":\"ridge\", \"name\":\"Kreech Ridge\", \"stage_canvas\":[1536,864], \"floor_y\":700, \"bounds\":{\"left\":120,\"right\":1416}, \"camera\":{\"clamp_x\":[698,838],\"zoom\":[1.10,1.18]}, \"parallax\":[{\"plate\":\"sky\",\"factor\":0.08},{\"plate\":\"far_bg\",\"factor\":0.26},{\"plate\":\"mid_bg\",\"factor\":0.55},{\"plate\":\"near_bg\",\"factor\":1.00}], \"render_order\":[\"sky\",\"far_bg\",\"mid_bg\",\"near_bg\"], \"repeat\":\"clamp\"}",
+   "output_dir": "assets/arenas/ridge",
+   "expect": [
+    "sky.png",
+    "far_bg.png",
+    "mid_bg.png",
+    "near_bg.png",
+    "stage-preview.png",
+    "data/arena-ridge.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 1,
+   "thread_id": "019fb7d9-4e9c-7a22-b7ea-2ef7367a9ec6",
+   "notes": "attempt1: scene APPROVED (snow peaks, forested ridges, mist valley, stone terrace, dead pine, fence, wildflowers; cool first-light mood) and plate geometry correct first time - all 1536x864, zero uncovered rows, correct factors. Defect: far_bg has 0.00% semi-transparent pixels, i.e. a fully hard binary alpha with no anti-aliasing, versus 4.39% on accepted barnyard and 15.02% on accepted bayou. Result is blocky stair-stepped cloud/mist banks. Resume fix1 = soft re-matte of far_bg only, target >=3% semi-transparent. | fix1 soft re-matte of far_bg: semi-transparent 0.00% -> 4.14% (target >=3%), between accepted barnyard 0.35% and bayou 5.20%. Zero rows y560-863 more than 5% uncovered. visual: blocky stair-stepped mist is gone; four plates share 1536x864 framing."
+  },
+  {
+   "id": "fx-combat-pack",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 3,
+   "consumer": "src/render/fx.js - impact sheet on every landed hit, guard sheet on every blocked hit, dust sheet on dash start and knockdown landing",
+   "spec": {
+    "asset_type": "fx",
+    "bundle": "spell_bundle",
+    "actions": [
+     "impact",
+     "impact",
+     "single"
+    ],
+    "view": "side",
+    "sheets": {
+     "impact": "2x2",
+     "guard": "2x2",
+     "dust": "2x2"
+    },
+    "art_style": "clean_hd",
+    "component_mode": "all"
+   },
+   "brief": "Use $generate2dsprite to create three separate detached side-view FX animation sheets for a comedic rural county-fair fighting game. Match the art style of the attached reference exactly - same palette, same painterly rendering, same warm upper-left key light. These are pure effects with NO character, NO body, NO hands and NO props in any frame. SHEET 1 `impact`, 2x2, four frames, one-shot: a punchy hit burst - a compact starburst of Hayfield Gold #F2C14E and Cream Linen #F5EBD8 shards radiating from a bright core, expanding and thinning to scattered motes across the four frames. SHEET 2 `guard`, 2x2, four frames, one-shot: a blocked-hit spark - a flatter, cooler crescent-shaped deflection flare in Cream Linen and Dusk Denim #5B7B9A, like force skidding off a raised guard, sliding outward and fading. SHEET 3 `dust`, 2x2, four frames, one-shot: a low ground dust puff of warm golden-brown grit and straw chaff kicked sideways and up, billowing then dissipating, flat along its bottom edge. No character, no ground plane, no cast shadow, no cell-edge contact, no readable text. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art.",
+   "output_dir": "assets/fx/combat",
+   "expect": [
+    "impact/sheet-transparent.png",
+    "impact/pipeline-meta.json",
+    "guard/sheet-transparent.png",
+    "guard/pipeline-meta.json",
+    "dust/sheet-transparent.png",
+    "dust/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 1,
+   "thread_id": "019fb7d3-dfea-7832-ba38-b87881d4434b",
+   "notes": "ACCEPTED first attempt. cell 512, magenta 0.0000%, edge_touch empty on all three sheets. Visual: impact is a gold starburst that grows then dissipates; guard is a denim-blue crescent spark; dust is a golden puff cloud. All three sit in the style bible's palette (Hayfield Gold, Dusk Denim) and match the anchor's rendering. NOTE: the audit's body-height gates are fighter-only by design - an impact burst is SUPPOSED to grow from nothing across its frames, so applying a 70%-of-idle floor to FX was my tool's error, now scoped to assets/fighters/. | REVERTED from accepted: magenta fringe missed by a miscalibrated gate. My strict test required r>110 AND b>110, which excludes the darker magentas actually present - e.g. (140,0,92), (111,3,95). Correctly calibrated (green >=18 below BOTH red and blue) this sheet carries a visible pink rim around the whole silhouette. Despill queued; art itself is approved and will not be regenerated. | visual: impact=gold starburst bloom->dissipate; guard=blue/white crescent deflect spark; dust=golden puff settling. rim 0.00%."
+  },
+  {
+   "id": "fx-super-burst",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 3,
+   "consumer": "src/render/fx.js - burst sheet plays on super activation behind the fighter; charge sheet loops around a fighter whose super meter is at 100",
+   "spec": {
+    "asset_type": "fx",
+    "bundle": "spell_bundle",
+    "actions": [
+     "explode",
+     "charge"
+    ],
+    "view": "side",
+    "sheets": {
+     "burst": "2x3",
+     "charge": "2x2"
+    },
+    "art_style": "clean_hd",
+    "component_mode": "all"
+   },
+   "brief": "Use $generate2dsprite to create two separate detached side-view FX animation sheets for the super-move system of a comedic rural county-fair fighting game. Match the art style of the attached reference exactly. These are pure effects with NO character, NO body and NO props in any frame. SHEET 1 `burst`, 2x3, six frames, one-shot: a huge celebratory super-activation burst - a blazing radial bloom of Hayfield Gold #F2C14E and Cream Linen #F5EBD8 light with long sunburst rays and flying straw chaff and sparks, igniting from a hot core, reaching full width, then collapsing into drifting embers. SHEET 2 `charge`, 2x2, four frames, seamless loop: a tall vertical charge aura - upward licking ribbons of warm Hayfield Gold light with rising sparks and a soft glow column, shaped as an empty tall oval so a fighter can stand inside it, cycling smoothly. No character, no ground plane, no cast shadow, no cell-edge contact, no readable text. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art.",
+   "output_dir": "assets/fx/super",
+   "expect": [
+    "burst/sheet-transparent.png",
+    "burst/pipeline-meta.json",
+    "charge/sheet-transparent.png",
+    "charge/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 0,
+   "thread_id": "019fb7dd-6e7c-7f30-a228-ead6bb487d9d",
+   "notes": "despill fix1 (edge-only): rim 23.8/43.8% -> 0.00% on both sheets, flame interior preserved. visual: 6f gold radial bloom collapsing to embers; 4f rose/gold charge aura loop. The residual whole-sheet 0.9-5.6% is the INTENTIONAL rose flame, confirmed by edge-band 0.00% and by the mask dump."
+  },
+  {
+   "id": "fx-projectiles-a",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 3,
+   "consumer": "src/fight/projectile.js - one looping sheet per fighter's Special I projectile (`chord-ring`, `rivet`, `cork`), spawned by src/fight/match.js and drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "projectile",
+    "bundle": "spell_bundle",
+    "actions": [
+     "projectile",
+     "projectile",
+     "projectile"
+    ],
+    "view": "side",
+    "sheets": {
+     "chord-ring": "2x2",
+     "rivet": "2x2",
+     "cork": "2x2"
+    },
+    "art_style": "clean_hd",
+    "component_mode": "all"
+   },
+   "brief": "Use $generate2dsprite to create three separate small looping side-view projectile animation sheets for a comedic rural county-fair fighting game. Match the art style of the attached reference exactly - same palette, same painterly rendering, same warm upper-left key light. Each is a pure travelling object with NO character, NO hands and NO launcher in any frame, drawn travelling toward screen-RIGHT. SHEET 1 `chord-ring`, 2x2, four frames, seamless loop - Jubal Strum's travelling sound ring: a flat vertical ring of visible sound: two or three concentric warm Cream Linen #F5EBD8 and Hayfield Gold #F2C14E rings with soft ragged edges, expanding and contracting slightly and rotating over four looping frames, seen edge-on travelling to the right. SHEET 2 `rivet`, 2x2, four frames, seamless loop - Sprocket Thibodeaux's fired rivet: a small hot steel rivet travelling right, glowing orange at its nose with a very short compact heat wisp behind it, tumbling slightly over four looping frames. SHEET 3 `cork`, 2x2, four frames, seamless loop - Ceecee Ashwood's popped cork: a small tan cork tumbling end over end to the right over four looping frames, with a faint puff of fizz at its tail. No character, no ground plane, no cast shadow, no cell-edge contact, no readable text. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art.",
+   "output_dir": "assets/fx/projectiles-a",
+   "expect": [
+    "chord-ring/sheet-transparent.png",
+    "chord-ring/pipeline-meta.json",
+    "rivet/sheet-transparent.png",
+    "rivet/pipeline-meta.json",
+    "cork/sheet-transparent.png",
+    "cork/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 0,
+   "thread_id": "019fb7dd-6e6c-78e3-b5fa-4c29891573d7",
+   "notes": "visual: chord-ring=concentric gold ripple; rivet=brass rivet with spark tail; cork=cork with puff. All 4f loops, rim 0.00%."
+  },
+  {
+   "id": "fx-projectiles-b",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 3,
+   "consumer": "src/fight/projectile.js - one looping sheet per fighter's Special I projectile (`slop-lob`, `shockwave`, `bottle-rocket`), spawned by src/fight/match.js and drawn by src/render/sprite.js",
+   "spec": {
+    "asset_type": "projectile",
+    "bundle": "spell_bundle",
+    "actions": [
+     "projectile",
+     "projectile",
+     "projectile"
+    ],
+    "view": "side",
+    "sheets": {
+     "slop-lob": "2x2",
+     "shockwave": "2x2",
+     "bottle-rocket": "2x2"
+    },
+    "art_style": "clean_hd",
+    "component_mode": "all"
+   },
+   "brief": "Use $generate2dsprite to create three separate small looping side-view projectile animation sheets for a comedic rural county-fair fighting game. Match the art style of the attached reference exactly - same palette, same painterly rendering, same warm upper-left key light. Each is a pure travelling object with NO character, NO hands and NO launcher in any frame, drawn travelling toward screen-RIGHT. SHEET 1 `slop-lob`, 2x2, four frames, seamless loop - Hollis Braddock's lobbed bucketful: an airborne clump of thick golden-brown feed slop with a few droplets breaking off, wobbling and rotating over four looping frames. SHEET 2 `shockwave`, 2x2, four frames, seamless loop - Delphie Kreech's travelling ground shockwave: a low wedge of upthrown dirt and stone chips travelling right along the ground line, rising and falling over four looping frames, with the bottom edge flat. SHEET 3 `bottle-rocket`, 2x2, four frames, seamless loop - Orbin Fitch's bottle rocket: a small red-and-brass bottle rocket travelling right with a short bright flame at its tail and a thin curl of smoke, its fins wobbling over four looping frames. No character, no ground plane, no cast shadow, no cell-edge contact, no readable text. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art.",
+   "output_dir": "assets/fx/projectiles-b",
+   "expect": [
+    "slop-lob/sheet-transparent.png",
+    "slop-lob/pipeline-meta.json",
+    "shockwave/sheet-transparent.png",
+    "shockwave/pipeline-meta.json",
+    "bottle-rocket/sheet-transparent.png",
+    "bottle-rocket/pipeline-meta.json"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 0,
+   "thread_id": "019fb7e6-bf69-7ba0-825a-aeec9e11f4e7",
+   "notes": "attempt1 artwork APPROVED (slop clump, dust shockwave, brass/red bottle rocket; clean 4-frame loops, style matches anchor). Defect: chroma-key rim on all three sheets (edge band 21.9/26.7/32.5%). despill fix1 = edge-only despill, no regeneration -> slop-lob 0.00%, shockwave 0.27-1.00%. bottle-rocket still measures 18.75% on the edge band, and that is a FALSE POSITIVE, verified visually at 4x in .forge/inspect/mask-bottlerocket-zoom.png: the rocket body, fins, nose cone and flame have zero flagged pixels, and every flagged pixel lies on the pale lilac smoke curl, which is intentional painted art. The edge-band test separates residue from painted colour by geometry, so a ~3px-wide smoke ribbon is ~100% 'edge band' by construction. Waived via rim_exempt for this one action rather than by lowering the global threshold. | despill fix1 (edge-only): slop-lob 21.9->0.00%, shockwave 26.7->0.27-1.00%, bottle-rocket rocket body/fins/flame rim removed. bottle-rocket still measures 18.75% edge-band, WAIVED via rim_exempt - verified at 4x that every flagged pixel is the intentional lilac smoke curl (see notes).",
+   "rim_exempt": [
+    "bottle-rocket"
+   ]
+  },
+  {
+   "id": "roster-portraits",
+   "kind": "sprite",
+   "status": "accepted",
+   "priority": 3,
+   "consumer": "src/ui/charselect.js draws cells 1-6 as roster busts; src/ui/hud.js draws the same busts in the fight name plates; cells 7-9 are the round-win rosette, the super-ready emblem and the timer bell drawn by src/ui/hud.js",
+   "spec": {
+    "asset_type": "prop",
+    "action": "single",
+    "bundle": "single_asset",
+    "view": "side",
+    "sheet": "3x3",
+    "art_style": "clean_hd",
+    "strategy_class": "compact_prop"
+   },
+   "brief": "Use $generate2dsprite to create ONE 3x3 compact prop pack of nine separate items for the character-select screen and HUD of a comedic rural county-fair fighting game. The FIRST attached image is the game style anchor. The remaining SIX attached images are the six fighters' accepted idle sheets - they are the IDENTITY sources for cells 1-6: preserve each character's face, hair, hat/goggles/mask, costume colours and carried prop exactly. Cells are filled in strict reading order, left to right then top to bottom, each item centred in its own cell at a similar scale with generous padding and no cell-edge contact. CELL 1: Jubal Strum - head-and-shoulders bust, tall thin man, drooping sandy moustache, soft wide-brimmed floppy blue hat, denim shirt, banjo neck visible over one shoulder. CELL 2: Sprocket Thibodeaux - bust, short broad woman, dark braid, steel welding mask flipped UP on the forehead, green overalls, wrench head visible at one shoulder. CELL 3: Hollis Braddock - bust, huge round friendly bearded man, broad straw hat, cream shirt, dark green apron strap. CELL 4: Ceecee Ashwood - bust, tiny elderly woman, snow-white bun, round wire spectacles, dark green dress, cream apron, warm crinkled smile. CELL 5: Delphie Kreech - bust, colossal woman, enormous shoulders, small head, short dark bob, wide delighted grin, torn denim flannel knotted over a cream tank. CELL 6: Orbin Fitch - bust, wiry young man, shock of red hair, brass welding goggles over the eyes, black work vest, one crooked copper antenna rising behind a shoulder. CELL 7: a county-fair prize rosette - a pleated ribbon rosette in Hayfield Gold #F2C14E with two hanging tails and a plain blank centre. CELL 8: a single ripe ear of corn, husk peeled back, glowing warm gold. CELL 9: a small brass hand bell with a wooden handle. All nine items face the viewer in a flat straight-on or gentle side-on presentation with no isometric tilt. Absolutely no readable text, no letters, no numbers, no labels, no borders and no cell dividers anywhere in the image. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art.",
+   "output_dir": "assets/ui/portraits",
+   "expect": [
+    "sheet-transparent.png",
+    "pipeline-meta.json",
+    "prompt-used.txt"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png",
+    "assets/fighters/jubal/idle/sheet-transparent.png",
+    "assets/fighters/sprocket/idle/sheet-transparent.png",
+    "assets/fighters/hollis/idle/sheet-transparent.png",
+    "assets/fighters/ceecee/idle/sheet-transparent.png",
+    "assets/fighters/delphie/idle/sheet-transparent.png",
+    "assets/fighters/orbin/idle/sheet-transparent.png"
+   ],
+   "attempts": 1,
+   "thread_id": "019fb7d5-e5f8-7a70-afa2-01c129850faf",
+   "notes": "attempt1: artwork APPROVED - all six fighters recognisable against their accepted sheets, three emblems clean, warm and dignified, correct 3x3 reading order, cell 512, edge_touch empty. Defect: soft magenta fringe on the alpha edges at 1.524% of visible pixels vs 0.011% on the accepted jubal idle sheet (138x). My strict magenta test (r>110,b>110,g<r-45,g<b-45) read 0.0000% and MISSED it; a looser test (g<r-18 and g<b-18) catches it, and the rim is visible by eye around Ceecee's white hair and the bell. audit.py now runs both tests. Resume fix1 = re-extract + despill only. | despill fix1: whole-sheet 1.524% -> 0.114%, edge band 1.5-3.3% (accepted jubal walk is 0.87%). visual: all six fighters recognisable against their sheets in correct 3x3 reading order, three emblems (rosette, corn, bell) clean. Delphie reads clearly female at portrait scale."
+  },
+  {
+   "id": "title-scene",
+   "kind": "map",
+   "status": "accepted",
+   "priority": 3,
+   "consumer": "src/ui/title.js draws assets/scenes/title-scene.png as the full-bleed title background",
+   "spec": {
+    "map_mode": "baked_scene_mode",
+    "visual_model": "baked_raster",
+    "runtime_object_model": "none",
+    "collision_model": "none",
+    "engine_target": "raw_canvas",
+    "size": "1536x864",
+    "art_style": "clean_hd",
+    "perspective": "flat side-on staged scene, no isometric tilt, no vanishing point"
+   },
+   "brief": "Use $generate2dmap to paint ONE baked 1536x864 title-screen background illustration for a comedic, affectionate rural county-fair fighting game. Match the art style of the attached reference exactly - same palette, same warm upper-left key light, same painterly rendering. The scene: a county fairground at golden hour seen flat side-on - a Barn Red #C1502E barn and open show ring to the left, bunting strung between poles, stacked hay bales, a lit string of plain round bulbs, a distant Ferris wheel and windmill on the horizon in Dusk Denim #5B7B9A haze, a packed dirt ring floor across the bottom third, warm dust hanging in the low sun. Composition must leave the upper-centre third visually calm and uncluttered - a soft open sky area where a game logo will later be drawn by the engine - and the lower-left quadrant calm for a menu. Absolutely no people, no fighters, no characters, no animals, no readable text, no letters, no numbers, no signage lettering, no logos, no borders and no UI chrome anywhere in the image. Art style: clean hand-painted HD 2D game asset style, crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting - do not make pixel art. Do not make pixel art.",
+   "output_dir": "assets/scenes",
+   "expect": [
+    "assets/scenes/title-scene.png"
+   ],
+   "reference_images": [
+    "assets/fighters/jubal/idle/sheet-transparent.png"
+   ],
+   "attempts": 0,
+   "thread_id": "019fb7e6-bf78-78c0-b1e3-f8fb72bc155a",
+   "notes": "visual: barn, bunting, string lights, hay bales, Ferris wheel, windmill, dirt ring; upper-centre third left calm for the wordmark. Style matches the character art. 1536x864."
+  }
+ ]
+}

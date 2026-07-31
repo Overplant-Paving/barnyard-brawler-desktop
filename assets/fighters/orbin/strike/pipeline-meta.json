@@ -1,0 +1,279 @@
+{
+  "target": "player",
+  "mode": "strike",
+  "prompt": "",
+  "role": "",
+  "input": "games/barnyard-brawler-desktop/assets/fighters/orbin/strike/raw-sheet-clean.png",
+  "threshold": 40,
+  "edge_threshold": 40,
+  "duration": 200,
+  "rows": 3,
+  "cols": 2,
+  "cell_size": 512,
+  "fit_scale": 0.85,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "feet",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "strike-1",
+    "strike-2",
+    "strike-3",
+    "strike-4",
+    "strike-5",
+    "strike-6"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        627,
+        418
+      ],
+      "component_mode": "largest",
+      "component_count": 2,
+      "selected_component_area": 47752,
+      "selected_component_bbox": [
+        190,
+        38,
+        510,
+        410
+      ],
+      "crop_bbox": [
+        190,
+        38,
+        510,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        314,
+        365
+      ],
+      "paste_position": [
+        99,
+        109
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        627,
+        0,
+        1254,
+        418
+      ],
+      "component_mode": "largest",
+      "component_count": 3,
+      "selected_component_area": 44248,
+      "selected_component_bbox": [
+        125,
+        51,
+        393,
+        410
+      ],
+      "crop_bbox": [
+        125,
+        51,
+        393,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        263,
+        352
+      ],
+      "paste_position": [
+        124,
+        122
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        418,
+        627,
+        836
+      ],
+      "component_mode": "largest",
+      "component_count": 9,
+      "selected_component_area": 45746,
+      "selected_component_bbox": [
+        161,
+        54,
+        574,
+        410
+      ],
+      "crop_bbox": [
+        161,
+        54,
+        574,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        405,
+        349
+      ],
+      "paste_position": [
+        53,
+        125
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        627,
+        418,
+        1254,
+        836
+      ],
+      "component_mode": "largest",
+      "component_count": 12,
+      "selected_component_area": 45595,
+      "selected_component_bbox": [
+        104,
+        63,
+        547,
+        410
+      ],
+      "crop_bbox": [
+        104,
+        63,
+        547,
+        410
+      ],
+      "edge_touch": false,
+      "output_size": [
+        435,
+        340
+      ],
+      "paste_position": [
+        38,
+        134
+      ]
+    },
+    {
+      "grid": [
+        2,
+        0
+      ],
+      "source_box": [
+        0,
+        836,
+        627,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 2,
+      "selected_component_area": 42513,
+      "selected_component_bbox": [
+        179,
+        26,
+        449,
+        392
+      ],
+      "crop_bbox": [
+        179,
+        26,
+        449,
+        392
+      ],
+      "edge_touch": false,
+      "output_size": [
+        265,
+        359
+      ],
+      "paste_position": [
+        123,
+        115
+      ]
+    },
+    {
+      "grid": [
+        2,
+        1
+      ],
+      "source_box": [
+        627,
+        836,
+        1254,
+        1254
+      ],
+      "component_mode": "largest",
+      "component_count": 6,
+      "selected_component_area": 48371,
+      "selected_component_bbox": [
+        137,
+        18,
+        462,
+        393
+      ],
+      "crop_bbox": [
+        137,
+        18,
+        462,
+        393
+      ],
+      "edge_touch": false,
+      "output_size": [
+        319,
+        368
+      ],
+      "paste_position": [
+        96,
+        106
+      ]
+    }
+  ],
+  "edge_touch_frames": [],
+  "edge_touch": [],
+  "strict_magenta_test": "alpha > 16; red > 60; blue > 60; green <= red-18; green <= blue-18",
+  "strict_magenta_sheet_percent": 0.09078818479377543,
+  "strict_magenta_frame_qc": [
+    {
+      "file": "strike-1.png",
+      "strict_magenta_percent": 0.05266291157210239
+    },
+    {
+      "file": "strike-2.png",
+      "strict_magenta_percent": 0.13493290154804838
+    },
+    {
+      "file": "strike-3.png",
+      "strict_magenta_percent": 0.09575792396820837
+    },
+    {
+      "file": "strike-4.png",
+      "strict_magenta_percent": 0.11265580057526366
+    },
+    {
+      "file": "strike-5.png",
+      "strict_magenta_percent": 0.0666273736001845
+    },
+    {
+      "file": "strike-6.png",
+      "strict_magenta_percent": 0.0837407206228499
+    }
+  ],
+  "despill": "2px alpha-edge erosion/feather plus adjacent-opaque-color pull through remaining inner edge residue"
+}
